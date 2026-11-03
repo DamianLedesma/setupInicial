@@ -1,0 +1,12 @@
+{
+  "name": "Preparados en El Puerto",
+  "short_name": "Preparados",
+  "description": "Plan de emergencia familiar para El Puerto de Santa María: kit de 72 horas, protocolos e infografías.",
+  "lang": "es",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#eef3f6",
+  "theme_color": "#0e2433",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}

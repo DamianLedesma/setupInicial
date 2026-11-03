@@ -1,0 +1,1602 @@
+<title>Preparados en El Puerto</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Plan de emergencia familiar para El Puerto de Santa María (Cádiz): kit de 72 horas, protocolos, infografías y recursos oficiales.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: señalética de evacuación — barra superior fija, navegación por pestañas, tarjetas sobrias y una sola señal naranja de salvamento. */
+:root {
+  --bg: #eef3f6;
+  --surface: #ffffff;
+  --surface-2: #e4ecf1;
+  --ink: #0e2433;
+  --muted: #4f6676;
+  --line: #cfdbe3;
+  --accent: #d9531e;
+  --accent-ink: #ffffff;
+  --accent-soft: #fbe3d8;
+  --sea: #1b5b7c;
+  --sea-soft: #dbeaf3;
+  --ok: #23774a;
+  --ok-soft: #dcf0e4;
+  --warn: #9a6a12;
+  --warn-soft: #f8ecd0;
+  --crit: #b8322a;
+  --crit-soft: #f8dcd9;
+  --aemet-y: #f2c200;
+  --aemet-o: #f08a00;
+  --aemet-r: #d7261e;
+  --font-display: "Barlow Condensed", "Arial Narrow", "Roboto Condensed", sans-serif;
+  --font-body: "Atkinson Hyperlegible", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --radius: 10px;
+  --shadow: 0 1px 2px rgba(14, 36, 51, .06), 0 4px 14px rgba(14, 36, 51, .06);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0a161e; --surface: #11222d; --surface-2: #172d3a; --ink: #e5eef3; --muted: #9bb1be; --line: #24404f;
+    --accent: #ff7a45; --accent-ink: #1a0b04; --accent-soft: #3a2116; --sea: #72b6da; --sea-soft: #15303f;
+    --ok: #63c88f; --ok-soft: #133426; --warn: #e8b54f; --warn-soft: #3a2d10; --crit: #f27a6b; --crit-soft: #3d1b18;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 4px 14px rgba(0,0,0,.25);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0a161e; --surface: #11222d; --surface-2: #172d3a; --ink: #e5eef3; --muted: #9bb1be; --line: #24404f;
+  --accent: #ff7a45; --accent-ink: #1a0b04; --accent-soft: #3a2116; --sea: #72b6da; --sea-soft: #15303f;
+  --ok: #63c88f; --ok-soft: #133426; --warn: #e8b54f; --warn-soft: #3a2d10; --crit: #f27a6b; --crit-soft: #3d1b18;
+  --shadow: 0 1px 2px rgba(0,0,0,.3), 0 4px 14px rgba(0,0,0,.25);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+.chrome { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); font-size: 16px; line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--ink); }
+h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.1; text-wrap: balance; margin: 0; letter-spacing: .01em; }
+h2 { font-size: 2rem; }
+h3 { font-size: 1.4rem; }
+h4 { font-size: 1.1rem; text-transform: uppercase; letter-spacing: .06em; }
+p { margin: 0; }
+a { color: var(--sea); text-underline-offset: 2px; }
+button, input, select, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+.mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.muted { color: var(--muted); }
+.small { font-size: .875rem; }
+.eyebrow { font-family: var(--font-mono); font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+
+/* ---------- Cabecera ---------- */
+.top { background: var(--ink); color: var(--bg); }
+:root[data-theme="dark"] .top { background: #050d12; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .top { background: #050d12; } }
+.top-inner, .nav-inner, main, .foot {
+  max-width: 1080px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.top-inner { display: flex; align-items: center; gap: 12px; padding-block: 10px; }
+.brand { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
+.brand svg { flex: none; }
+.brand-name { font-family: var(--font-display); font-weight: 700; font-size: 1.35rem; letter-spacing: .02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #fff; }
+.brand-sub { font-size: .75rem; color: #a9bfcc; font-family: var(--font-mono); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sos {
+  flex: none; display: inline-flex; align-items: center; gap: 6px;
+  background: var(--accent); color: #fff; text-decoration: none; font-weight: 700;
+  border-radius: 999px; padding: 6px 14px; font-family: var(--font-display); font-size: 1.15rem; letter-spacing: .04em;
+}
+:root[data-theme="dark"] .sos { color: #1a0b04; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .sos { color: #1a0b04; } }
+.nav { background: var(--surface); border-bottom: 1px solid var(--line); }
+.nav-scroll { overflow-x: auto; scrollbar-width: none; }
+.nav-scroll::-webkit-scrollbar { display: none; }
+.nav-inner { display: flex; gap: 4px; padding-block: 6px; width: max-content; min-width: 100%; }
+.tab {
+  border: 0; background: transparent; cursor: pointer; white-space: nowrap;
+  padding: 8px 12px; border-radius: 8px; font-weight: 700; font-size: .95rem; color: var(--muted);
+  text-decoration: none;
+}
+.tab:hover { background: var(--surface-2); color: var(--ink); }
+.tab[aria-current="page"] { background: var(--ink); color: var(--bg); }
+.sync { font-size: .75rem; font-family: var(--font-mono); color: #a9bfcc; white-space: nowrap; }
+.sync b { color: #fff; font-weight: 500; }
+
+/* ---------- Estructura ---------- */
+main { padding-block: 24px 48px; display: block; }
+.view { display: grid; gap: 24px; }
+.view-head { display: grid; gap: 8px; max-width: 70ch; }
+.view-head p { color: var(--muted); }
+.grid { display: grid; gap: 16px; }
+.g2 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
+.g3 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
+.g4 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; min-width: 0; }
+.card > * + * { margin-top: 10px; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); min-width: 0; }
+.panel-head { padding: 14px 18px; border-bottom: 1px solid var(--line); display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.panel-body { padding: 14px 18px; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+  border-radius: 8px; padding: 8px 14px; cursor: pointer; font-weight: 700; font-size: .95rem; text-decoration: none;
+}
+.btn:hover { border-color: var(--ink); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.btn.dark { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.btn.ghost { border-color: transparent; background: transparent; color: var(--sea); padding-inline: 6px; }
+.btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.pill { display: inline-flex; align-items: center; gap: 6px; font-size: .75rem; font-weight: 700; padding: 2px 10px; border-radius: 999px; font-family: var(--font-mono); letter-spacing: .02em; white-space: nowrap; }
+.pill.crit { background: var(--crit-soft); color: var(--crit); }
+.pill.warn { background: var(--warn-soft); color: var(--warn); }
+.pill.ok { background: var(--ok-soft); color: var(--ok); }
+.pill.sea { background: var(--sea-soft); color: var(--sea); }
+.pill.neutral { background: var(--surface-2); color: var(--muted); }
+
+/* ---------- Inicio ---------- */
+.hero { display: grid; gap: 20px; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); align-items: stretch; }
+@media (max-width: 760px) { .hero { grid-template-columns: 1fr; } }
+.hero-main { background: var(--ink); color: #fff; border-radius: var(--radius); padding: 24px; display: grid; gap: 14px; align-content: start; position: relative; overflow: hidden; }
+:root[data-theme="dark"] .hero-main { background: #050d12; border: 1px solid var(--line); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .hero-main { background: #050d12; border: 1px solid var(--line); } }
+.hero-main h1 { font-size: clamp(2.2rem, 6vw, 3.4rem); color: #fff; }
+.hero-main p { color: #c4d4dd; max-width: 52ch; }
+.hero-main .eyebrow { color: #ffb08f; }
+.hero-waves { position: absolute; right: -10px; bottom: -6px; width: 280px; max-width: 60%; opacity: .5; pointer-events: none; }
+.score-card { display: grid; gap: 14px; align-content: start; }
+.ring-wrap { display: flex; gap: 18px; align-items: center; }
+.ring { width: 120px; height: 120px; flex: none; }
+.ring text { font-family: var(--font-display); font-weight: 700; fill: var(--ink); }
+.bars { display: grid; gap: 10px; }
+.bar-row { display: grid; grid-template-columns: 7.5rem 1fr 3rem; gap: 10px; align-items: center; font-size: .9rem; }
+.bar { height: 8px; background: var(--surface-2); border-radius: 99px; overflow: hidden; }
+.bar > span { display: block; height: 100%; background: var(--sea); border-radius: 99px; }
+.bar-row .mono { text-align: right; font-size: .85rem; }
+.hazard-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); }
+.hazard {
+  display: grid; grid-template-columns: 44px 1fr; gap: 12px; align-items: start; text-align: left;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; cursor: pointer; text-decoration: none; color: var(--ink);
+}
+.hazard:hover { border-color: var(--ink); }
+.hazard .ico { width: 44px; height: 44px; border-radius: 8px; display: grid; place-items: center; background: var(--surface-2); color: var(--ink); }
+.hazard strong { font-family: var(--font-display); font-size: 1.25rem; display: block; line-height: 1.1; }
+.hazard span.small { color: var(--muted); display: block; margin-top: 4px; }
+.hazard .pill { margin-top: 8px; }
+.next-steps { display: grid; gap: 10px; counter-reset: step; }
+.next-steps li { list-style: none; display: grid; grid-template-columns: 28px 1fr; gap: 10px; align-items: start; }
+.next-steps li::before { counter-increment: step; content: counter(step); width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); font-weight: 700; font-family: var(--font-mono); font-size: .85rem; }
+.next-steps ol, ol.next-steps { padding: 0; margin: 0; }
+
+/* ---------- Kit ---------- */
+.kit-tools { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
+.seg { display: inline-flex; background: var(--surface-2); border-radius: 10px; padding: 3px; gap: 2px; flex-wrap: wrap; }
+.seg button { border: 0; background: transparent; padding: 7px 12px; border-radius: 8px; cursor: pointer; font-weight: 700; font-size: .9rem; color: var(--muted); }
+.seg button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: var(--shadow); }
+.family-strip { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.member-chip { display: inline-flex; align-items: center; gap: 6px; background: var(--surface-2); border-radius: 999px; padding: 4px 12px 4px 4px; font-size: .9rem; }
+.member-chip .av { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--sea); color: var(--bg); font-weight: 700; font-size: .8rem; }
+.cat { scroll-margin-top: 130px; }
+.cat-title { display: flex; align-items: center; gap: 10px; }
+.cat-title .count { margin-left: auto; }
+.items { list-style: none; margin: 0; padding: 0; }
+.item { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 12px; align-items: start; padding: 12px 0; border-top: 1px solid var(--line); }
+.item:first-child { border-top: 0; }
+.item input[type="checkbox"] { width: 22px; height: 22px; margin: 2px 0 0; accent-color: var(--ok); cursor: pointer; }
+.item label { cursor: pointer; font-weight: 700; display: block; }
+.item .note { color: var(--muted); font-size: .875rem; margin-top: 2px; }
+.item .qty { font-family: var(--font-mono); font-size: .85rem; background: var(--sea-soft); color: var(--sea); padding: 3px 8px; border-radius: 6px; white-space: nowrap; align-self: start; }
+.item.done label { text-decoration: line-through; text-decoration-color: var(--muted); color: var(--muted); }
+@media (max-width: 520px) { .item { grid-template-columns: 28px minmax(0, 1fr); } .item .qty { grid-column: 2; justify-self: start; } }
+.days-control { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.calc { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); }
+.calc .stat { background: var(--surface-2); border-radius: 8px; padding: 12px; }
+.calc .stat b { display: block; font-family: var(--font-display); font-size: 2rem; line-height: 1; }
+.calc .stat span { font-size: .8rem; color: var(--muted); }
+
+/* ---------- Formularios ---------- */
+.field { display: grid; gap: 4px; min-width: 0; }
+.field label { font-weight: 700; font-size: .9rem; }
+.field .hint { font-size: .8rem; color: var(--muted); }
+input[type="text"], input[type="tel"], input[type="date"], input[type="number"], select, textarea {
+  width: 100%; border: 1px solid var(--line); background: var(--bg); border-radius: 8px; padding: 9px 11px; min-width: 0;
+}
+textarea { min-height: 70px; resize: vertical; }
+input:focus, select:focus, textarea:focus { border-color: var(--sea); outline: 2px solid var(--sea-soft); }
+.member-row { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1.6fr) auto; gap: 8px; align-items: end; padding: 12px 0; border-top: 1px solid var(--line); }
+.member-row:first-child { border-top: 0; padding-top: 0; }
+@media (max-width: 700px) { .member-row { grid-template-columns: 1fr 1fr; } .member-row .wide { grid-column: 1 / -1; } }
+.form-grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+.drill { display: grid; grid-template-columns: 28px 1fr; gap: 10px; align-items: start; padding: 10px 0; border-top: 1px solid var(--line); }
+.drill:first-child { border-top: 0; }
+.drill input { width: 22px; height: 22px; accent-color: var(--ok); margin: 2px 0 0; }
+.privacy { background: var(--warn-soft); color: var(--ink); border-radius: 8px; padding: 10px 14px; font-size: .875rem; }
+
+/* ---------- Protocolos ---------- */
+.proto-list { display: grid; gap: 12px; }
+details.proto { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); scroll-margin-top: 130px; }
+details.proto[open] { border-color: var(--ink); }
+details.proto > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 14px 18px; }
+details.proto > summary::-webkit-details-marker { display: none; }
+details.proto > summary .ico { width: 48px; height: 48px; border-radius: 10px; display: grid; place-items: center; background: var(--surface-2); }
+details.proto > summary h3 { font-size: 1.5rem; }
+details.proto > summary .chev { transition: transform .2s; }
+details.proto[open] > summary .chev { transform: rotate(180deg); }
+.proto-body { padding: 0 18px 18px; display: grid; gap: 16px; }
+.local-box { background: var(--sea-soft); border-radius: 8px; padding: 12px 14px; font-size: .95rem; }
+.local-box b { color: var(--sea); }
+.phases { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+.phase { border: 1px solid var(--line); border-radius: 8px; padding: 14px; min-width: 0; }
+.phase h4 { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.phase h4::before { content: ""; width: 10px; height: 10px; border-radius: 2px; background: var(--muted); }
+.phase.antes h4::before { background: var(--sea); }
+.phase.durante h4::before { background: var(--accent); }
+.phase.despues h4::before { background: var(--ok); }
+.phase ul { margin: 0; padding-left: 1.1rem; display: grid; gap: 6px; }
+.phase li::marker { color: var(--muted); }
+.key-line { border-left: 4px solid var(--accent); padding: 6px 0 6px 12px; font-weight: 700; font-size: 1.05rem; }
+.src { font-size: .8rem; color: var(--muted); }
+
+/* ---------- Infografías ---------- */
+.info { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; display: grid; gap: 12px; min-width: 0; }
+.info svg { width: 100%; height: auto; display: block; }
+.svg-scroll { overflow-x: auto; }
+@media (max-width: 600px) { .svg-scroll svg { min-width: 520px; } }
+.info-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); grid-auto-flow: row dense; }
+.info.wide { grid-column: 1 / -1; }
+.info.wide svg { max-width: 760px; }
+.svg-ink { fill: var(--ink); }
+.svg-muted { fill: var(--muted); }
+.svg-line { stroke: var(--line); }
+.svg-text { font-family: var(--font-body); fill: var(--ink); }
+.svg-label { font-family: var(--font-mono); fill: var(--muted); font-size: 11px; }
+.svg-display { font-family: var(--font-display); font-weight: 700; fill: var(--ink); }
+.bottles { display: flex; flex-wrap: wrap; gap: 4px; }
+.bottles svg { width: 22px; height: 34px; }
+.three-step { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.three-step > div { background: var(--surface-2); border-radius: 8px; padding: 12px; text-align: center; display: grid; gap: 6px; justify-items: center; }
+.three-step b { font-family: var(--font-display); font-size: 1.3rem; text-transform: uppercase; letter-spacing: .03em; }
+.three-step span { font-size: .85rem; color: var(--muted); }
+.three-step svg { width: 64px; height: 64px; }
+@media (max-width: 460px) { .three-step { grid-template-columns: 1fr; } }
+.aemet { display: grid; gap: 8px; }
+.aemet-row { display: grid; grid-template-columns: 96px 1fr; gap: 12px; align-items: stretch; }
+.aemet-sw { border-radius: 6px; display: grid; place-items: center; font-family: var(--font-display); font-weight: 700; font-size: 1.1rem; color: #1b1300; text-transform: uppercase; letter-spacing: .04em; min-height: 56px; }
+.aemet-row p { font-size: .92rem; align-self: center; }
+
+/* ---------- Despensa ---------- */
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+th { font-family: var(--font-mono); font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 500; }
+td.num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.add-row { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr) auto; gap: 8px; align-items: end; }
+@media (max-width: 640px) { .add-row { grid-template-columns: 1fr 1fr; } .add-row .wide { grid-column: 1 / -1; } }
+.review { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+.review .big { font-family: var(--font-display); font-weight: 700; font-size: 2.2rem; line-height: 1; }
+
+/* ---------- Recursos ---------- */
+.phones { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); }
+.phone { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; }
+.phone .num { font-family: var(--font-display); font-size: 1.8rem; font-weight: 700; line-height: 1; user-select: all; }
+.phone.main { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.phone.main .muted { color: inherit; opacity: .85; }
+.phone .small { grid-column: 1 / -1; }
+.links { list-style: none; margin: 0; padding: 0; }
+.links li { padding: 10px 0; border-top: 1px solid var(--line); display: grid; gap: 2px; }
+.links li:first-child { border-top: 0; }
+.links a { font-weight: 700; }
+
+/* ---------- Simulacro ---------- */
+.quiz-card { display: grid; gap: 14px; }
+.quiz-opts { display: grid; gap: 8px; }
+.quiz-opt { text-align: left; border: 1px solid var(--line); background: var(--surface); border-radius: 8px; padding: 12px 14px; cursor: pointer; font-weight: 700; }
+.quiz-opt:hover:not([disabled]) { border-color: var(--ink); }
+.quiz-opt.right { background: var(--ok-soft); border-color: var(--ok); }
+.quiz-opt.wrong { background: var(--crit-soft); border-color: var(--crit); }
+.quiz-opt[disabled] { cursor: default; }
+.feedback { border-radius: 8px; padding: 12px 14px; background: var(--surface-2); }
+.timer { font-family: var(--font-display); font-weight: 700; font-size: clamp(3rem, 12vw, 5.5rem); line-height: 1; font-variant-numeric: tabular-nums; }
+
+.toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); background: var(--ink); color: var(--bg); padding: 10px 16px; border-radius: 8px; font-weight: 700; z-index: 50; max-width: calc(100% - 32px); box-shadow: var(--shadow); }
+.foot { padding-block: 24px 40px; color: var(--muted); font-size: .85rem; border-top: 1px solid var(--line); display: grid; gap: 6px; }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+@media print {
+  .top, .nav, .no-print, .foot, .toast { display: none !important; }
+  body { background: #fff; color: #000; }
+  .view[hidden] { display: none !important; }
+  .card, .panel, details.proto { border-color: #999; break-inside: avoid; }
+}
+</style>
+
+<div class="chrome">
+<header class="top">
+  <div class="top-inner">
+    <div class="brand">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
+        <rect x="1" y="1" width="32" height="32" rx="7" fill="#d9531e"/>
+        <path d="M6 22c3 0 3-2.5 5.5-2.5S14 22 17 22s3-2.5 5.5-2.5S25 22 28 22" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M17 7l5 8h-3.2v3h-3.6v-3H12z" fill="#fff"/>
+      </svg>
+      <div style="min-width:0">
+        <div class="brand-name">Preparados en El Puerto</div>
+        <div class="brand-sub" id="sync">El Puerto de Santa María · Cádiz</div>
+      </div>
+    </div>
+    <a class="sos" href="tel:112" aria-label="Emergencias: llamar al 112">
+      <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
+      112
+    </a>
+  </div>
+</header>
+<nav class="nav" aria-label="Secciones">
+  <div class="nav-scroll">
+    <div class="nav-inner" id="tabs">
+      <a class="tab" href="#inicio" data-view="inicio">Inicio</a>
+      <a class="tab" href="#kit" data-view="kit">Kit 72 h</a>
+      <a class="tab" href="#plan" data-view="plan">Plan familiar</a>
+      <a class="tab" href="#protocolos" data-view="protocolos">Qué hacer si…</a>
+      <a class="tab" href="#infografias" data-view="infografias">Infografías</a>
+      <a class="tab" href="#despensa" data-view="despensa">Despensa</a>
+      <a class="tab" href="#simulacro" data-view="simulacro">Simulacro</a>
+      <a class="tab" href="#recursos" data-view="recursos">Teléfonos y fuentes</a>
+    </div>
+  </div>
+</nav>
+</div>
+
+<main id="main">
+  <!-- INICIO -->
+  <section class="view" data-view="inicio" id="v-inicio">
+    <div class="hero">
+      <div class="hero-main">
+        <span class="eyebrow">Bahía de Cádiz · Plan familiar · 5 personas</span>
+        <h1>Tres días por vuestra cuenta, sin luz, sin agua del grifo y sin cobertura</h1>
+        <p>La Unión Europea pide desde 2025 que cada hogar pueda aguantar al menos 72 horas sin ayuda exterior. Esta app reúne lo que dicen Protección Civil, la Junta de Andalucía y la UE, adaptado a los riesgos de El Puerto: maremoto, terremoto, inundación, calor, incendio, apagón y confinamiento.</p>
+        <div class="btn-row">
+          <a class="btn primary" href="#kit">Montar el kit</a>
+          <a class="btn" href="#p-maremoto" style="background:transparent;color:#fff;border-color:#4d6676">Qué hacer ante un maremoto</a>
+        </div>
+        <svg class="hero-waves" viewBox="0 0 280 90" aria-hidden="true"><g fill="none" stroke="#2f6f92" stroke-width="3" stroke-linecap="round"><path d="M0 30c20 0 20-12 40-12s20 12 40 12 20-12 40-12 20 12 40 12 20-12 40-12 20 12 40 12 20-12 40-12"/><path d="M0 55c20 0 20-12 40-12s20 12 40 12 20-12 40-12 20 12 40 12 20-12 40-12 20 12 40 12 20-12 40-12"/><path d="M0 80c20 0 20-12 40-12s20 12 40 12 20-12 40-12 20 12 40 12 20-12 40-12 20 12 40 12 20-12 40-12"/></g></svg>
+      </div>
+      <div class="card score-card">
+        <div class="eyebrow">Nivel de preparación de la familia</div>
+        <div class="ring-wrap">
+          <svg class="ring" viewBox="0 0 120 120" role="img" aria-labelledby="ring-t" id="ring"><title id="ring-t">Preparación</title></svg>
+          <div id="score-text" class="small"></div>
+        </div>
+        <div class="bars" id="score-bars"></div>
+      </div>
+    </div>
+
+    <div class="grid g2">
+      <div class="card">
+        <h3>Próximos pasos</h3>
+        <ol class="next-steps" id="next-steps"></ol>
+      </div>
+      <div class="card">
+        <h3>Revisión del kit</h3>
+        <div class="review" id="review-box"></div>
+        <p class="small muted">Truco: revisad caducidades, pilas y baterías dos veces al año, el fin de semana del cambio de hora (último domingo de marzo y de octubre).</p>
+      </div>
+    </div>
+
+    <div class="grid" style="gap:12px">
+      <div style="display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap">
+        <h2>Riesgos en El Puerto de Santa María</h2>
+        <span class="small muted">Toca uno para ver qué hacer antes, durante y después</span>
+      </div>
+      <div class="hazard-grid" id="hazard-grid"></div>
+    </div>
+  </section>
+
+  <!-- KIT -->
+  <section class="view" data-view="kit" id="v-kit" hidden>
+    <div class="view-head">
+      <span class="eyebrow">Recomendación UE: mínimo 72 horas de autonomía</span>
+      <h2>Kit de emergencia familiar</h2>
+      <p>Las cantidades se calculan solas según los miembros de la familia y los días de autonomía. Marca lo que ya tenéis; el progreso se guarda.</p>
+    </div>
+    <div class="card">
+      <div class="kit-tools">
+        <div class="family-strip" id="family-strip"></div>
+        <a class="btn ghost" href="#plan">Editar familia</a>
+      </div>
+      <div class="days-control" style="margin-top:14px">
+        <span class="small" style="font-weight:700">Días de autonomía:</span>
+        <div class="seg" role="group" aria-label="Días de autonomía" id="days-seg">
+          <button type="button" data-days="3">3 días (mínimo UE)</button>
+          <button type="button" data-days="7">7 días</button>
+          <button type="button" data-days="14">14 días</button>
+        </div>
+      </div>
+      <div class="calc" id="calc" style="margin-top:14px"></div>
+    </div>
+    <div class="kit-tools no-print">
+      <div class="seg" role="group" aria-label="Tipo de kit" id="kind-seg">
+        <button type="button" data-kind="casa">Reserva en casa</button>
+        <button type="button" data-kind="mochila">Mochila de evacuación</button>
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn" data-action="toggle-pending" id="pending-btn">Ver solo lo que falta</button>
+        <button type="button" class="btn print-only" data-action="print" hidden>Imprimir lista</button>
+      </div>
+    </div>
+    <p class="small muted" id="kind-desc"></p>
+    <div class="grid" id="kit-list" style="gap:16px"></div>
+  </section>
+
+  <!-- PLAN -->
+  <section class="view" data-view="plan" id="v-plan" hidden>
+    <div class="view-head">
+      <span class="eyebrow">Autoprotección · Protección Civil</span>
+      <h2>Plan familiar de emergencia</h2>
+      <p>Decidid ahora, con calma, dónde os reuniréis, a quién avisaréis y quién hace qué. En una emergencia real no habrá tiempo ni cobertura para pensarlo.</p>
+    </div>
+    <div class="privacy" id="privacy-note">Lo que escribís aquí se guarda en este dispositivo. No pongáis números de DNI, contraseñas ni datos bancarios.</div>
+
+    <div class="panel">
+      <div class="panel-head"><h3>Miembros de la familia</h3><button type="button" class="btn" data-action="add-member">Añadir persona</button></div>
+      <div class="panel-body" id="members"></div>
+      <div class="panel-body" style="border-top:1px solid var(--line)">
+        <div class="form-grid">
+          <div class="field">
+            <label for="pets">Mascotas</label>
+            <input type="number" id="pets" min="0" max="10" inputmode="numeric" data-bind="pets">
+            <span class="hint">Se añaden comida, agua y transportín al kit.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head"><h3>Puntos de encuentro y contactos</h3></div>
+      <div class="panel-body form-grid" id="plan-fields-1"></div>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><h3>La casa</h3></div>
+      <div class="panel-body form-grid" id="plan-fields-2"></div>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><h3>Prácticas y simulacros</h3><span class="small muted">Protección Civil recomienda ensayar el plan al menos una vez al año</span></div>
+      <div class="panel-body" id="drills"></div>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><h3>Guardar y compartir</h3></div>
+      <div class="panel-body grid" style="gap:12px">
+        <p class="small muted">Imprimid el plan en papel y guardad una copia en la mochila de evacuación y otra en la puerta de la nevera. El móvil puede quedarse sin batería.</p>
+        <div class="btn-row">
+          <button type="button" class="btn dark" data-action="export-txt">Descargar plan (.txt)</button>
+          <button type="button" class="btn" data-action="export-json">Copia de seguridad (.json)</button>
+          <label class="btn" for="import-file" style="cursor:pointer">Restaurar copia</label>
+          <input type="file" id="import-file" accept=".json,application/json" hidden>
+          <button type="button" class="btn print-only" data-action="print" hidden>Imprimir plan</button>
+        </div>
+        <div id="reset-zone" class="btn-row"><button type="button" class="btn ghost" data-action="reset-ask" style="color:var(--crit)">Borrar todos los datos</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROTOCOLOS -->
+  <section class="view" data-view="protocolos" id="v-protocolos" hidden>
+    <div class="view-head">
+      <span class="eyebrow">Antes · Durante · Después</span>
+      <h2>Qué hacer si…</h2>
+      <p>Protocolos de autoprotección de Protección Civil, la Junta de Andalucía y la UE, con lo específico de El Puerto. En cualquier emergencia: <b>112</b>, y seguid siempre las instrucciones de ES-Alert, la radio y las autoridades.</p>
+    </div>
+    <div class="proto-list" id="proto-list"></div>
+  </section>
+
+  <!-- INFOGRAFÍAS -->
+  <section class="view" data-view="infografias" id="v-infografias" hidden>
+    <div class="view-head">
+      <span class="eyebrow">Para repasar en familia</span>
+      <h2>Infografías</h2>
+      <p>Resúmenes visuales para repasar con los niños y tener a mano. Los cálculos usan los datos de vuestra familia.</p>
+    </div>
+    <div class="grid info-grid" id="info-grid"></div>
+  </section>
+
+  <!-- DESPENSA -->
+  <section class="view" data-view="despensa" id="v-despensa" hidden>
+    <div class="view-head">
+      <span class="eyebrow">Rotación de la reserva</span>
+      <h2>Despensa de emergencia y caducidades</h2>
+      <p>Apuntad lo que guardáis con su fecha de caducidad. Consumid lo que esté a punto de caducar en el día a día y reponedlo: así la reserva nunca se estropea.</p>
+    </div>
+    <div class="card">
+      <form class="add-row" id="pantry-form" autocomplete="off">
+        <div class="field wide"><label for="p-name">Producto</label><input type="text" id="p-name" placeholder="Ej.: Garbanzos cocidos en lata" required></div>
+        <div class="field"><label for="p-qty">Cantidad</label><input type="text" id="p-qty" placeholder="Ej.: 6 latas"></div>
+        <div class="field"><label for="p-exp">Caduca</label><input type="date" id="p-exp" required></div>
+        <button class="btn primary" type="submit">Añadir</button>
+      </form>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><h3>Inventario</h3><span id="pantry-summary" class="small"></span></div>
+      <div class="table-wrap"><table id="pantry-table"></table></div>
+    </div>
+  </section>
+
+  <!-- SIMULACRO -->
+  <section class="view" data-view="simulacro" id="v-simulacro" hidden>
+    <div class="view-head">
+      <span class="eyebrow">Practicar en familia</span>
+      <h2>Simulacro</h2>
+      <p>Dos ejercicios: un cronómetro para ver cuánto tardáis en salir de casa con las mochilas y un test de situaciones para hacer con los niños.</p>
+    </div>
+    <div class="grid g2">
+      <div class="card">
+        <h3>Reto: fuera de casa con las mochilas</h3>
+        <p class="small muted">Objetivo: menos de 5 minutos desde el aviso hasta estar todos en la calle con mochila, calzado y móvil. En un maremoto cada minuto cuenta.</p>
+        <div class="timer" id="timer">00:00</div>
+        <div class="btn-row">
+          <button type="button" class="btn primary" data-action="timer-start" id="timer-start">Empezar</button>
+          <button type="button" class="btn" data-action="timer-stop">Parar y guardar</button>
+          <button type="button" class="btn ghost" data-action="timer-reset">Reiniciar</button>
+        </div>
+        <div id="timer-log" class="small"></div>
+      </div>
+      <div class="card quiz-card" id="quiz"></div>
+    </div>
+  </section>
+
+  <!-- RECURSOS -->
+  <section class="view" data-view="recursos" id="v-recursos" hidden>
+    <div class="view-head">
+      <span class="eyebrow">Apuntadlos también en papel</span>
+      <h2>Teléfonos y fuentes oficiales</h2>
+      <p>El 112 atiende cualquier emergencia, es gratuito y funciona sin saldo. Si no podéis hablar, la app 112 Andalucía permite pedir ayuda y envía vuestra ubicación.</p>
+    </div>
+    <div class="phones" id="phones"></div>
+    <div class="grid g2">
+      <div class="panel"><div class="panel-head"><h3>Avisos y alertas</h3></div><div class="panel-body" id="alerts-info"></div></div>
+      <div class="panel"><div class="panel-head"><h3>Fuentes y documentos oficiales</h3></div><div class="panel-body"><ul class="links" id="links"></ul></div></div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div>Preparados en El Puerto · Guía informativa basada en recomendaciones públicas de Protección Civil (Ministerio del Interior), la Junta de Andalucía, AEMET, IGN y la Comisión Europea. No sustituye a las instrucciones de las autoridades durante una emergencia.</div>
+  <div>Información revisada en noviembre de 2026.</div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script>
+(function () {
+'use strict';
+
+/* ============================================================
+   DATOS
+   ============================================================ */
+var STORE_KEY = 'preparados-epsm-v1';
+var GROUPS = {
+  adulto: { label: 'Adulto', water: 1, kcal: 2200 },
+  mayor: { label: 'Mayor de 65', water: 1, kcal: 1900 },
+  adolescente: { label: 'Adolescente', water: 1, kcal: 2400 },
+  nino: { label: 'Niño/a (3-12)', water: 0.8, kcal: 1600 },
+  bebe: { label: 'Bebé (0-2)', water: 0.5, kcal: 900 }
+};
+
+function uid() { return Math.random().toString(36).slice(2, 9); }
+
+function defaultState() {
+  return {
+    v: 1,
+    updatedAt: 0,
+    days: 3,
+    pets: 0,
+    members: [
+      { id: 'm1', name: 'Adulto 1', group: 'adulto', task: 'Coge la mochila de documentos y el botiquín', health: '' },
+      { id: 'm2', name: 'Adulto 2', group: 'adulto', task: 'Cierra gas y luz, coge la radio', health: '' },
+      { id: 'm3', name: 'Hijo/a 1', group: 'adolescente', task: 'Coge su mochila y ayuda con el pequeño', health: '' },
+      { id: 'm4', name: 'Hijo/a 2', group: 'nino', task: 'Coge su mochila y la linterna', health: '' },
+      { id: 'm5', name: 'Hijo/a 3', group: 'nino', task: 'Coge su mochila', health: '' }
+    ],
+    checked: {},
+    plan: {},
+    drills: {},
+    pantry: [
+      { id: 'ex1', name: 'Agua mineral, garrafas de 5 L (ejemplo)', qty: '9 garrafas', exp: addDays(400) },
+      { id: 'ex2', name: 'Atún en aceite (ejemplo)', qty: '10 latas', exp: addDays(45) },
+      { id: 'ex3', name: 'Pilas AA (ejemplo)', qty: '24 uds.', exp: addDays(1500) }
+    ],
+    drillTimes: []
+  };
+}
+function addDays(n) { var d = new Date(); d.setDate(d.getDate() + n); return isoDate(d); }
+function isoDate(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+
+/* Contexto para calcular cantidades */
+function ctx() {
+  var c = { n: 0, adults: 0, kids: 0, babies: 0, elders: 0, teens: 0, waterUnits: 0, days: state.days || 3, pets: +state.pets || 0 };
+  state.members.forEach(function (m) {
+    c.n++;
+    var g = GROUPS[m.group] || GROUPS.adulto;
+    c.waterUnits += g.water;
+    if (m.group === 'adulto') c.adults++;
+    if (m.group === 'mayor') { c.elders++; c.adults++; }
+    if (m.group === 'adolescente') c.teens++;
+    if (m.group === 'nino') c.kids++;
+    if (m.group === 'bebe') c.babies++;
+  });
+  c.kidsAll = c.kids + c.babies;
+  c.drinkL = Math.ceil(c.waterUnits * 2 * c.days);       // 2 L/persona/día para beber y cocinar
+  c.hygL = Math.ceil(c.n * 1 * c.days);                    // 1 L/persona/día para higiene básica
+  c.totalL = c.drinkL + c.hygL;
+  c.summerL = Math.ceil(c.totalL * 1.5);
+  return c;
+}
+
+/* Kit: kind casa = reserva para quedarse en casa; mochila = una por persona para evacuar */
+var KIT = [
+  { cat: 'agua', kind: 'casa', id: 'agua_beber', t: 'Agua embotellada para beber y cocinar', q: function (c) { return c.drinkL + ' L'; }, n: '2 L por persona y día (algo menos para niños pequeños). Con calor, en verano, sumad un 50 %.' },
+  { cat: 'agua', kind: 'casa', id: 'agua_higiene', t: 'Agua para higiene básica', q: function (c) { return c.hygL + ' L'; }, n: '1 L por persona y día. Garrafas de 5-8 L, en lugar fresco y sin sol.' },
+  { cat: 'agua', kind: 'casa', id: 'agua_potab', t: 'Pastillas potabilizadoras o lejía apta para agua de bebida', n: 'Lejía sin perfume con la indicación «apta para la desinfección del agua de bebida»: 2 gotas por litro y esperar 30 minutos.' },
+  { cat: 'agua', kind: 'casa', id: 'agua_bidon', t: 'Garrafa vacía con grifo o bañera limpia para llenar', n: 'Si avisan de un corte de agua, llenadla. En edificios altos las bombas dejan de funcionar sin luz.' },
+
+  { cat: 'comida', kind: 'casa', id: 'com_latas', t: 'Conservas listas para comer sin cocinar', q: function (c) { return '≈ ' + (c.n * c.days) + ' latas'; }, n: 'Legumbres cocidas, atún, sardinas, caballa, albóndigas, verduras. Mejor con abrefácil.' },
+  { cat: 'comida', kind: 'casa', id: 'com_energia', t: 'Alimentos energéticos: frutos secos, barritas, galletas, chocolate', q: function (c) { return '≈ ' + (c.n * c.days * 2) + ' raciones'; } },
+  { cat: 'comida', kind: 'casa', id: 'com_leche', t: 'Leche UHT o bebida vegetal en briks pequeños', q: function (c) { return '≈ ' + (c.n * c.days) + ' briks 200 ml'; } },
+  { cat: 'comida', kind: 'casa', id: 'com_cereal', t: 'Cereales, picos, pan tostado o tortitas' },
+  { cat: 'comida', kind: 'casa', id: 'com_fruta', t: 'Fruta en almíbar, compotas y zumos en brik' },
+  { cat: 'comida', kind: 'casa', id: 'com_abrelatas', t: 'Abrelatas manual' },
+  { cat: 'comida', kind: 'casa', id: 'com_hornillo', t: 'Hornillo de camping y cartuchos de gas de repuesto', n: 'Solo en exterior o con mucha ventilación: riesgo de monóxido de carbono.' },
+  { cat: 'comida', kind: 'casa', id: 'com_vajilla', t: 'Platos, vasos y cubiertos reutilizables' },
+  { cat: 'comida', kind: 'casa', id: 'com_bebe', t: 'Leche de fórmula, potitos y biberones', when: function (c) { return c.babies > 0; }, n: 'Con agua embotellada de mineralización débil para preparar la leche.' },
+  { cat: 'comida', kind: 'casa', id: 'com_dieta', t: 'Alimentos para dietas especiales (celiaquía, alergias, diabetes)', n: 'Marcadlo si no hace falta en vuestra familia.' },
+
+  { cat: 'salud', kind: 'casa', id: 'med_cronica', t: 'Medicación habitual de cada persona', q: function () { return '7 días mín.'; }, n: 'Con copia de la receta electrónica o del informe. Revisad caducidades.' },
+  { cat: 'salud', kind: 'casa', id: 'med_botiquin', t: 'Botiquín: tiritas, gasas, vendas, esparadrapo, antiséptico y suero fisiológico' },
+  { cat: 'salud', kind: 'casa', id: 'med_analg', t: 'Paracetamol e ibuprofeno en formato adulto e infantil', n: 'Las dosis infantiles van por peso: consultad con vuestro pediatra.' },
+  { cat: 'salud', kind: 'casa', id: 'med_sro', t: 'Sales de rehidratación oral', n: 'Imprescindibles con calor intenso o diarreas.' },
+  { cat: 'salud', kind: 'casa', id: 'med_util', t: 'Termómetro, tijeras de punta roma, pinzas y guantes desechables' },
+  { cat: 'salud', kind: 'casa', id: 'med_ffp2', t: 'Mascarillas FFP2', q: function (c) { return (c.n * 2) + ' uds.'; }, n: 'Para humo de incendios, polvo tras un terremoto o confinamiento.' },
+  { cat: 'salud', kind: 'casa', id: 'med_solar', t: 'Protector solar y repelente de mosquitos' },
+  { cat: 'salud', kind: 'casa', id: 'med_gafas', t: 'Gafas de repuesto, pilas de audífono, prótesis' },
+
+  { cat: 'energia', kind: 'casa', id: 'luz_radio', t: 'Radio AM/FM a pilas, solar o de dinamo', n: 'Si cae la red móvil, la radio es la vía oficial de información. Apuntad las frecuencias locales en el plan.' },
+  { cat: 'energia', kind: 'casa', id: 'luz_linterna', t: 'Linterna frontal o de mano, una por persona', q: function (c) { return c.n + ' uds.'; }, n: 'Mejor LED que velas: las velas causan incendios.' },
+  { cat: 'energia', kind: 'casa', id: 'luz_pilas', t: 'Pilas de repuesto para radio y linternas' },
+  { cat: 'energia', kind: 'casa', id: 'luz_powerbank', t: 'Baterías externas (powerbank) cargadas', q: function (c) { return Math.max(2, Math.ceil(c.n / 2)) + ' uds.'; }, n: 'Recargadlas cada 3 meses.' },
+  { cat: 'energia', kind: 'casa', id: 'luz_cables', t: 'Cables de carga y cargador de mechero para el coche' },
+  { cat: 'energia', kind: 'casa', id: 'luz_papel', t: 'Lista de teléfonos importantes en papel', n: 'Descargadla desde «Plan familiar».' },
+
+  { cat: 'docs', kind: 'casa', id: 'doc_copias', t: 'Copias de DNI/NIE, pasaportes, libro de familia y tarjetas sanitarias', n: 'En bolsa estanca (zip) dentro de la mochila de evacuación.' },
+  { cat: 'docs', kind: 'casa', id: 'doc_medicos', t: 'Informes médicos, alergias, recetas y grupo sanguíneo' },
+  { cat: 'docs', kind: 'casa', id: 'doc_seguros', t: 'Póliza del seguro del hogar y escrituras o contrato de alquiler', n: 'Útil para reclamar al Consorcio de Compensación de Seguros tras una catástrofe.' },
+  { cat: 'docs', kind: 'casa', id: 'doc_efectivo', t: 'Dinero en efectivo en billetes pequeños y monedas', n: 'En el apagón del 28 de abril de 2025 dejaron de funcionar datáfonos y cajeros.' },
+  { cat: 'docs', kind: 'casa', id: 'doc_llaves', t: 'Copia de las llaves de casa y del coche' },
+  { cat: 'docs', kind: 'casa', id: 'doc_digital', t: 'Copia digital cifrada de los documentos (USB o nube)' },
+
+  { cat: 'higiene', kind: 'casa', id: 'hig_papel', t: 'Papel higiénico y pañuelos' },
+  { cat: 'higiene', kind: 'casa', id: 'hig_gel', t: 'Toallitas húmedas y gel hidroalcohólico' },
+  { cat: 'higiene', kind: 'casa', id: 'hig_jabon', t: 'Jabón, cepillos y pasta de dientes' },
+  { cat: 'higiene', kind: 'casa', id: 'hig_intima', t: 'Compresas, tampones o copa menstrual' },
+  { cat: 'higiene', kind: 'casa', id: 'hig_bolsas', t: 'Bolsas de basura grandes y resistentes, y bridas', n: 'Para residuos y como inodoro improvisado si no hay agua.' },
+  { cat: 'higiene', kind: 'casa', id: 'hig_panales', t: 'Pañales y toallitas para el bebé', when: function (c) { return c.babies > 0; }, q: function (c) { return '≈ ' + (c.babies * c.days * 7) + ' pañales'; } },
+
+  { cat: 'herram', kind: 'casa', id: 'her_multi', t: 'Navaja multiusos o multiherramienta' },
+  { cat: 'herram', kind: 'casa', id: 'her_cinta', t: 'Cinta americana y plástico grueso', n: 'Para sellar puertas y ventanas en un confinamiento o tapar cristales rotos.' },
+  { cat: 'herram', kind: 'casa', id: 'her_llave', t: 'Llave inglesa para cerrar gas y agua' },
+  { cat: 'herram', kind: 'casa', id: 'her_mechero', t: 'Mechero y cerillas en bolsa estanca' },
+  { cat: 'herram', kind: 'casa', id: 'her_mapa', t: 'Mapa en papel de El Puerto y la provincia', n: 'Marcad la ruta a pie a la zona alta y los puntos de encuentro.' },
+  { cat: 'herram', kind: 'casa', id: 'her_guantes', t: 'Guantes de trabajo resistentes' },
+  { cat: 'herram', kind: 'casa', id: 'her_extintor', t: 'Extintor de polvo ABC y detector de humo' },
+  { cat: 'herram', kind: 'casa', id: 'her_cuerda', t: 'Cuerda y silbato' },
+
+  { cat: 'ropa', kind: 'casa', id: 'ropa_calzado', t: 'Calzado cerrado junto a cada cama', n: 'Tras un terremoto el suelo puede estar lleno de cristales.' },
+  { cat: 'ropa', kind: 'casa', id: 'ropa_manta', t: 'Sacos de dormir o mantas', q: function (c) { return c.n + ' uds.'; } },
+  { cat: 'ropa', kind: 'casa', id: 'ropa_abrigo', t: 'Ropa de abrigo y chubasqueros', n: 'Con levante y lluvia en invierno, las noches en la Bahía son húmedas.' },
+
+  { cat: 'familia', kind: 'casa', id: 'fam_juegos', t: 'Juegos de mesa, cartas, libros y cuadernos para los niños', when: function (c) { return c.kids + c.teens + c.babies > 0; }, n: 'Rebajan el estrés de los niños durante horas sin luz.' },
+  { cat: 'familia', kind: 'casa', id: 'fam_pulsera', t: 'Tarjeta o pulsera con nombre y teléfono para cada menor', when: function (c) { return c.kids + c.babies > 0; } },
+  { cat: 'familia', kind: 'casa', id: 'fam_mayores', t: 'Material para mayores: andador, bastón, pañal de adulto, dieta especial', when: function (c) { return c.elders > 0; } },
+  { cat: 'familia', kind: 'casa', id: 'fam_mascota', t: 'Comida y agua para la mascota, transportín, correa y cartilla', when: function (c) { return c.pets > 0; }, q: function (c) { return c.days + ' días'; }, n: 'En albergues públicos no siempre se admiten animales: preguntad al 112 o al Ayuntamiento.' },
+
+  /* Mochila de evacuación */
+  { cat: 'mochila', kind: 'mochila', id: 'moch_mochila', t: 'Una mochila por persona, junto a la puerta', q: function (c) { return c.n + ' mochilas'; }, n: 'Los niños pueden llevar una pequeña con su ropa, agua y un juguete.' },
+  { cat: 'mochila', kind: 'mochila', id: 'moch_agua', t: 'Agua: 1,5 L por persona', q: function (c) { return (c.n * 1.5).toString().replace('.', ',') + ' L'; } },
+  { cat: 'mochila', kind: 'mochila', id: 'moch_comida', t: 'Comida para 1 día: barritas, frutos secos, latas con abrefácil' },
+  { cat: 'mochila', kind: 'mochila', id: 'moch_docs', t: 'Bolsa estanca con copias de documentos, efectivo y llaves' },
+  { cat: 'mochila', kind: 'mochila', id: 'moch_med', t: 'Medicación personal para 3 días y botiquín pequeño' },
+  { cat: 'mochila', kind: 'mochila', id: 'moch_luz', t: 'Linterna frontal, silbato y radio pequeña' },
+  { cat: 'mochila', kind: 'mochila', id: 'moch_bateria', t: 'Batería externa cargada y cable' },
+  { cat: 'mochila', kind: 'mochila', id: 'moch_ropa', t: 'Muda completa, chubasquero y manta térmica' },
+  { cat: 'mochila', kind: 'mochila', id: 'moch_higiene', t: 'Neceser: gel, toallitas, papel, compresas y mascarilla FFP2' },
+  { cat: 'mochila', kind: 'mochila', id: 'moch_contactos', t: 'Tarjeta con teléfonos y punto de encuentro (en papel)' },
+  { cat: 'mochila', kind: 'mochila', id: 'moch_ninos', t: 'Pañales, chupete, juguete pequeño o peluche', when: function (c) { return c.kids + c.babies > 0; } },
+  { cat: 'mochila', kind: 'mochila', id: 'moch_mascota', t: 'Correa, transportín y algo de comida para la mascota', when: function (c) { return c.pets > 0; } }
+];
+var CATS = {
+  agua: { t: 'Agua', i: 'drop' }, comida: { t: 'Alimentos', i: 'can' }, salud: { t: 'Botiquín y salud', i: 'cross' },
+  energia: { t: 'Luz, energía y comunicación', i: 'radio' }, docs: { t: 'Documentos y dinero', i: 'doc' },
+  higiene: { t: 'Higiene y saneamiento', i: 'soap' }, herram: { t: 'Herramientas', i: 'tool' }, ropa: { t: 'Ropa y abrigo', i: 'shirt' },
+  familia: { t: 'Niños, mayores y mascotas', i: 'family' }, mochila: { t: 'Mochila de evacuación (una por persona)', i: 'bag' }
+};
+
+/* Iconos de línea */
+var ICONS = {
+  wave: '<path d="M2 15c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2M2 20c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2M4 10c2-4 6-6 10-5-2 1-3 3-2 5"/>',
+  quake: '<path d="M2 12h4l2-5 3 10 3-14 3 12 2-3h3"/>',
+  flood: '<path d="M3 10l9-7 9 7v4M6 9v5M18 9v5M2 18c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2M2 22c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2"/>',
+  heat: '<path d="M12 3v11.5M9 5h3M9 8h3M9 11h3"/><circle cx="12" cy="17.5" r="3.5"/><path d="M18 4l2-1M19 9h3M18 14l2 1"/>',
+  fire: '<path d="M12 22c-4 0-7-3-7-7 0-3 2-5 3-7 1 2 2 3 3 3 0-3 1-6 4-9 0 4 6 7 6 13 0 4-4 7-9 7z"/><path d="M12 22c-1.7 0-3-1.3-3-3 0-2 2-3 2-5 1 1 4 2 4 5 0 1.7-1.3 3-3 3z"/>',
+  bolt: '<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
+  shield: '<path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
+  wind: '<path d="M3 8h11a3 3 0 1 0-3-3M3 12h16a3 3 0 1 1-3 3M3 16h8"/>',
+  drop: '<path d="M12 2.5S5 10 5 15a7 7 0 0 0 14 0c0-5-7-12.5-7-12.5z"/>',
+  can: '<ellipse cx="12" cy="5" rx="7" ry="2.5"/><path d="M5 5v14c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V5M5 10c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/>',
+  cross: '<rect x="3" y="6" width="18" height="14" rx="2"/><path d="M9 6V4h6v2M12 10v6M9 13h6"/>',
+  radio: '<rect x="3" y="8" width="18" height="12" rx="2"/><path d="M7 8l10-5"/><circle cx="15.5" cy="14" r="3"/><path d="M6 12h4M6 15h4"/>',
+  doc: '<path d="M6 2h9l4 4v16H6z"/><path d="M15 2v4h4M9 11h7M9 15h7M9 19h4"/>',
+  soap: '<rect x="4" y="10" width="16" height="11" rx="3"/><circle cx="9" cy="5" r="2"/><circle cx="15" cy="4" r="1.5"/>',
+  tool: '<path d="M14.5 6.5a4 4 0 0 0-5.3 5.3L3 18l3 3 6.2-6.2a4 4 0 0 0 5.3-5.3l-2.5 2.5-2.5-.5-.5-2.5z"/>',
+  shirt: '<path d="M8 3l-5 3 2 4 3-1v12h8V9l3 1 2-4-5-3c-.5 1.5-2 2.5-4 2.5S8.5 4.5 8 3z"/>',
+  family: '<circle cx="7" cy="5" r="2.5"/><circle cx="17" cy="5" r="2.5"/><circle cx="12" cy="11" r="2"/><path d="M3 21v-7a4 4 0 0 1 8 0M13 21v-7a4 4 0 0 1 8 0M9.5 21v-3a2.5 2.5 0 0 1 5 0v3"/>',
+  bag: '<path d="M6 8a6 6 0 0 1 12 0v13H6z"/><path d="M9 8V5a3 3 0 0 1 6 0v3M6 13h12M10 13v3h4v-3"/>',
+  chev: '<path d="M6 9l6 6 6-6"/>'
+};
+function icon(name, size) {
+  size = size || 24;
+  return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONS[name] || '') + '</svg>';
+}
+
+/* Protocolos */
+var PROTOS = [
+  {
+    id: 'maremoto', t: 'Maremoto (tsunami)', i: 'wave', level: 'crit', levelT: 'Riesgo alto en la costa',
+    short: 'La Bahía de Cádiz es la zona andaluza más expuesta. Margen estimado: 45-60 min.',
+    key: 'Si en la costa notas un terremoto fuerte o el mar se retira de golpe, no esperes ningún aviso: aléjate del agua y sube a un lugar alto a pie.',
+    local: '<b>En El Puerto:</b> el Plan de Emergencia ante el Riesgo de Maremotos de Andalucía (2023) incluye a El Puerto entre los municipios costeros de Cádiz y toma como referencia el maremoto de 1755. Para la Bahía de Cádiz estima un tiempo de llegada de la ola de unos 45-60 minutos desde un terremoto en el Golfo de Cádiz, y puede ser menos. Las zonas más expuestas son las playas (La Puntilla, Valdelagrana, Santa Catalina, Fuentebravía, Vistahermosa), Puerto Sherry, los muelles y las orillas del Guadalete y del río San Pedro: el agua entra también por los ríos. En el simulacro Respuesta25 (20-11-2025) se envió un ES-Alert a toda la costa gaditana y se practicaron rescates en el muelle de El Puerto.',
+    antes: [
+      'Localizad la zona alta más cercana a casa, al colegio y al trabajo, y el edificio sólido de 4 o más plantas más próximo (evacuación vertical).',
+      'Cronometrad el recorrido a pie. Debe poder hacerse en menos de 15-20 minutos.',
+      'Aprended las señales oficiales de maremoto (rutas de evacuación y zonas seguras) que el Ministerio del Interior aprobó en 2023.',
+      'Comprobad que todos los móviles reciben ES-Alert (iPhone con iOS 15.6 o superior; Android actualizado).',
+      'Mochilas de evacuación preparadas junto a la puerta.'
+    ],
+    durante: [
+      'Señales naturales: terremoto que cuesta aguantar de pie o que dura mucho, retirada brusca del mar, ruido fuerte como de tren desde el mar. Una sola basta para evacuar.',
+      'Sal de la playa, del puerto y de las orillas del río inmediatamente. A pie o en bici: el coche provoca atascos que atrapan a la gente.',
+      'Sube a zonas altas o, si no llegas a tiempo, a la 4.ª planta o más de un edificio sólido de hormigón.',
+      'Si vas navegando y hay profundidad, aléjate mar adentro; no entres a puerto.',
+      'No vayas a «ver la ola». Sigue ES-Alert, la radio y la megafonía.'
+    ],
+    despues: [
+      'Un maremoto son varias olas durante horas, y la primera no suele ser la mayor. No bajes hasta que las autoridades lo indiquen.',
+      'Aléjate de cables caídos, edificios dañados y agua estancada, que puede estar contaminada.',
+      'Avisa a tu contacto fuera de la provincia con un SMS corto: deja las líneas libres para emergencias.'
+    ],
+    src: 'Guía del ciudadano ante el riesgo de maremotos (Ministerio del Interior) · Plan de Emergencia ante el Riesgo de Maremotos en Andalucía (2023)'
+  },
+  {
+    id: 'terremoto', t: 'Terremoto', i: 'quake', level: 'warn', levelT: 'Riesgo moderado',
+    short: 'El Golfo de Cádiz es zona sísmica (1755, 1969). Agáchate, cúbrete, agárrate.',
+    key: 'Agáchate, cúbrete bajo una mesa firme y agárrate a ella hasta que pare. Si estás en la costa y ha sido fuerte, después actúa como ante un maremoto.',
+    local: '<b>En la zona:</b> el contacto entre las placas africana y euroasiática en el Golfo de Cádiz y el Banco de Gorringe ha producido grandes terremotos, como el de Lisboa de 1755 (magnitud ≈ 8,5) o el de 1969 (≈ 7,8), según el Instituto Geográfico Nacional. En El Puerto el principal peligro de un sismo fuerte es el maremoto posterior.',
+    antes: [
+      'Fijad a la pared estanterías, armarios altos y calentadores. No pongáis objetos pesados encima de las camas.',
+      'Identificad en cada habitación el lugar seguro: bajo una mesa firme o junto a un muro interior, lejos de ventanas.',
+      'Saber cerrar gas, agua y luz. Linterna y calzado junto a la cama.'
+    ],
+    durante: [
+      'Dentro: quédate dentro. Agáchate, cúbrete la cabeza y el cuello y agárrate. Lejos de ventanas, espejos y lámparas.',
+      'No uses el ascensor ni salgas corriendo por las escaleras durante la sacudida.',
+      'Fuera: aléjate de edificios, fachadas, cornisas, postes y cables.',
+      'En el coche: para en un lugar despejado y quédate dentro.'
+    ],
+    despues: [
+      'Espera réplicas. Revisa heridas y daños.',
+      'Si huele a gas: no enciendas luces ni llamas, abre ventanas, cierra la llave y sal.',
+      'En la costa, si el terremoto fue fuerte o largo: evacúa a zona alta (posible maremoto).',
+      'Usa el teléfono solo para emergencias. Informaos por la radio.'
+    ],
+    src: 'Protección Civil (campaña de autoprotección ante terremotos) · IGN, zonas sismotectónicas Golfo de Cádiz-Gorringe'
+  },
+  {
+    id: 'inundacion', t: 'Inundación y DANA', i: 'flood', level: 'crit', levelT: 'Riesgo alto',
+    short: 'Lluvias torrenciales, crecidas del Guadalete y marea alta. Nunca a garajes ni sótanos.',
+    key: 'Nunca bajes a garajes ni sótanos a por el coche, y no cruces calles inundadas: basta con unos 30 cm de agua en movimiento para arrastrar un coche.',
+    local: '<b>En El Puerto:</b> el Guadalete desemboca en la ciudad. Sus crecidas (avisos naranja y rojo en Jerez en marzo de 2025 y febrero de 2026), sumadas a la pleamar y al temporal, inundan las zonas bajas y los colectores. Seguid los avisos de AEMET y el Plan ante el Riesgo de Inundaciones de Andalucía.',
+    antes: [
+      'Consultad los avisos de AEMET (amarillo, naranja, rojo) cuando haya previsión de lluvias fuertes.',
+      'Limpiad desagües, terrazas y sumideros. Subid a pisos altos los objetos de valor y los documentos.',
+      'Si vivís en planta baja, preparad dónde subir (vecinos de arriba).',
+      'Aparcad el coche en zonas altas antes del temporal, no durante.'
+    ],
+    durante: [
+      'Quedaos en casa y subid a plantas altas si entra agua. Cortad la luz si el agua se acerca a los enchufes.',
+      'No bajéis a garajes, sótanos ni bajos. En la DANA de Valencia (2024) muchas víctimas murieron así.',
+      'No crucéis a pie (15-20 cm pueden tumbar a una persona) ni en coche zonas inundadas, puentes o vados.',
+      'Si el coche queda atrapado, salid y subid a un punto alto.',
+      'Alejaos de ríos, arroyos y del paseo marítimo con temporal.'
+    ],
+    despues: [
+      'No uséis aparatos eléctricos mojados. Revisad la instalación antes de dar la luz.',
+      'No bebáis agua del grifo hasta que lo confirmen. Desechad alimentos que hayan tocado el agua.',
+      'Fotografiad los daños para el seguro y el Consorcio de Compensación de Seguros.'
+    ],
+    src: 'Protección Civil · AEMET Meteoalerta · Plan ante el Riesgo de Inundaciones de Andalucía'
+  },
+  {
+    id: 'calor', t: 'Ola de calor', i: 'heat', level: 'crit', levelT: 'Riesgo alto en verano',
+    short: 'El riesgo más frecuente. Niños, mayores y enfermos crónicos son los más vulnerables.',
+    key: 'Bebed agua sin esperar a tener sed, evitad el sol en las horas centrales y vigilad a niños y mayores. El golpe de calor es una emergencia: 112.',
+    local: '<b>En la provincia:</b> AEMET emite avisos por temperaturas máximas y la Junta activa cada verano su plan de prevención de los efectos de las altas temperaturas. Con poniente las máximas en la Bahía suben con fuerza; con levante, el viento seco y caliente aumenta además el riesgo de incendio.',
+    antes: [
+      'Persianas y toldos bajados de día; ventilad de noche y a primera hora.',
+      'Identificad la habitación más fresca de la casa y lugares climatizados cercanos.',
+      'Reserva de agua mayor en verano (+50 %). Sales de rehidratación en el botiquín.'
+    ],
+    durante: [
+      'Agua frecuente, comidas ligeras, sin alcohol. Ropa clara y holgada, gorra.',
+      'Evitad la actividad física y estar al sol en las horas de más calor.',
+      'Nunca dejéis a niños, mayores ni mascotas dentro de un coche cerrado.',
+      'Llamad o visitad a vecinos mayores que vivan solos.',
+      'Señales de golpe de calor: piel muy caliente y seca, confusión, desmayo. Llamad al 112, llevad a la persona a la sombra y enfriadla con agua.'
+    ],
+    despues: [
+      'Mantened la hidratación unos días: el agotamiento por calor se acumula.',
+      'Revisad la caducidad de medicamentos guardados con calor.'
+    ],
+    src: 'Ministerio de Sanidad · Junta de Andalucía · AEMET'
+  },
+  {
+    id: 'incendio', t: 'Incendio forestal', i: 'fire', level: 'warn', levelT: 'Riesgo en verano',
+    short: 'Pinares y zonas de interfaz urbano-forestal del término municipal, sobre todo con levante.',
+    key: 'Si veis humo o fuego, llamad al 112. Si os ordenan confinaros, cerrad todo; si os ordenan evacuar, hacedlo enseguida y nunca hacia el fuego ni ladera arriba.',
+    local: '<b>En la zona:</b> los pinares del entorno y las urbanizaciones junto a vegetación tienen riesgo, sobre todo en verano y con levante fuerte. En Andalucía la extinción la coordina el Plan INFOCA.',
+    antes: [
+      'Si vivís junto a monte o pinar: parcela limpia de matorral y hojas, leña lejos de la casa.',
+      'No hagáis fuego ni barbacoas en el campo en época de peligro. Nada de colillas ni vidrios.',
+      'Mascarillas FFP2 en el kit por el humo.'
+    ],
+    durante: [
+      'Avisad al 112 indicando el lugar lo más exacto posible.',
+      'Confinamiento: cerrad puertas y ventanas, tapad rendijas con toallas mojadas, cortad el gas y apagad el aire acondicionado.',
+      'Evacuación: salid en cuanto lo ordenen, por la ruta indicada. Nunca hacia el fuego, ladera arriba ni por caminos sin salida.',
+      'Si el humo os alcanza, respirad a ras de suelo, cubriéndoos la boca con un paño húmedo.'
+    ],
+    despues: [
+      'No volváis hasta que lo autoricen. Cuidado con brasas, árboles y postes debilitados.'
+    ],
+    src: 'Protección Civil · Plan INFOCA (Junta de Andalucía)'
+  },
+  {
+    id: 'apagon', t: 'Apagón eléctrico', i: 'bolt', level: 'warn', levelT: 'Ya ocurrió en 2025',
+    short: 'El 28-4-2025 toda la península se quedó sin luz durante horas: sin datáfonos, sin semáforos y con la red móvil saturada.',
+    key: 'Radio a pilas para informarse, efectivo para pagar, linternas en vez de velas y la nevera cerrada.',
+    local: '<b>Lección del 28 de abril de 2025:</b> durante el gran apagón ibérico la radio fue la principal fuente de información. Los pagos con tarjeta, los cajeros, los semáforos y los trenes dejaron de funcionar, y en muchos edificios faltó el agua al pararse las bombas.',
+    antes: [
+      'Radio a pilas, linternas, powerbanks cargados y efectivo en casa.',
+      'Si alguien depende de un aparato eléctrico (oxígeno, diálisis, ventilador), hablad con su médico y con la compañía eléctrica para tener un plan.',
+      'Reserva de agua: en pisos altos el agua depende de bombas eléctricas.'
+    ],
+    durante: [
+      'Informaos por radio (RNE, Canal Sur Radio). Usad el móvil lo mínimo para ahorrar batería y no saturar la red.',
+      'Nevera y congelador cerrados: aguantan unas 4 horas la nevera y unas 48 horas un congelador lleno.',
+      'Desenchufad electrodomésticos para evitar daños cuando vuelva la luz. Dejad una lámpara encendida para saberlo.',
+      'Nada de velas cerca de cortinas; generadores y hornillos siempre en el exterior (monóxido de carbono).',
+      'Si conducís, los semáforos apagados obligan a extremar la precaución.'
+    ],
+    despues: [
+      'Revisad los alimentos refrigerados: ante la duda, tiradlos.',
+      'Recargad baterías y reponed pilas y agua.'
+    ],
+    src: 'Protección Civil · Experiencia del apagón del 28-4-2025'
+  },
+  {
+    id: 'confinamiento', t: 'Accidente químico o radiológico', i: 'shield', level: 'sea', levelT: 'Poco probable',
+    short: 'Confinamiento: entra, cierra, escucha. Base Naval de Rota a 10 km; tráfico de mercancías peligrosas.',
+    key: 'Entra en el edificio más cercano, cierra puertas y ventanas, apaga la ventilación y escucha la radio. No vayas a buscar a los niños al colegio: allí están protegidos.',
+    local: '<b>En la zona:</b> la Base Naval de Rota, a unos 10 km, recibe escalas de buques de propulsión nuclear, y por la A-4, la AP-4 y la vía de tren circulan mercancías peligrosas. Son situaciones poco probables, pero el protocolo de confinamiento sirve para cualquier nube tóxica, humo de un gran incendio o fuga química. No toméis yoduro potásico por vuestra cuenta: solo si lo indican las autoridades sanitarias.',
+    antes: [
+      'Elegid una habitación interior, con pocas ventanas, donde confinaros.',
+      'Tened cinta americana, plástico, radio a pilas, agua y comida en casa.'
+    ],
+    durante: [
+      'ENTRA: refugiaos en el edificio más cercano. Si estáis en el coche, cerrad ventanillas y apagad la ventilación.',
+      'CIERRA: puertas y ventanas; sellad rendijas con toallas húmedas y cinta. Apagad aire acondicionado, extractores y calderas.',
+      'ESCUCHA: radio y ES-Alert. No salgáis hasta que lo indiquen.',
+      'No vayáis a buscar a los niños al colegio: el centro tiene su propio plan y están protegidos.',
+      'Usad el teléfono solo para emergencias.'
+    ],
+    despues: [
+      'Ventilad la casa cuando lo autoricen.',
+      'Si os han dicho que puede haber contaminación: quitaos la ropa exterior, metedla en una bolsa cerrada y duchaos.'
+    ],
+    src: 'Protección Civil · Directriz básica ante el riesgo radiológico (RD 1564/2010) · OMS, bloqueo tiroideo con yodo'
+  },
+  {
+    id: 'temporal', t: 'Temporal de viento y mar', i: 'wind', level: 'warn', levelT: 'Frecuente en invierno',
+    short: 'Levante fuerte, olas y mareas vivas. Paseo marítimo, espigones y playas, prohibidos con temporal.',
+    key: 'Con aviso naranja o rojo por viento u oleaje, lejos de paseos marítimos, espigones, muelles y árboles.',
+    local: '<b>En El Puerto:</b> los temporales de poniente y de levante, sumados a las mareas vivas, castigan los paseos de La Puntilla y Valdelagrana y la desembocadura del Guadalete. AEMET emite avisos de fenómenos costeros específicos.',
+    antes: [
+      'Retirad o atad macetas, toldos, sombrillas y objetos de terrazas y balcones.',
+      'Revisad que los coches no estén aparcados bajo árboles o junto al paseo marítimo.'
+    ],
+    durante: [
+      'No os acerquéis al mar a mirar ni a hacer fotos: las olas pueden arrastraros.',
+      'Alejaos de árboles, andamios, carteles y fachadas en mal estado.',
+      'Evitad los desplazamientos innecesarios, sobre todo por la costa.'
+    ],
+    despues: [
+      'Cuidado con ramas y cables caídos: avisad al 112, no los toquéis.'
+    ],
+    src: 'AEMET · Protección Civil'
+  }
+];
+
+var PLAN_FIELDS_1 = [
+  { k: 'puntoCasa', l: 'Punto de encuentro junto a casa', h: 'Si hay que salir del edificio (incendio, terremoto). Ej.: la farmacia de la esquina.' },
+  { k: 'puntoFuera', l: 'Punto de encuentro fuera del barrio', h: 'Si no podéis volver a casa. Ej.: la puerta de la casa de los abuelos.' },
+  { k: 'zonaAlta', l: 'Zona alta o edificio alto (maremoto)', h: 'Lugar elevado o edificio sólido de 4+ plantas al que llegar a pie.' },
+  { k: 'contactoFuera', l: 'Contacto fuera de la provincia', h: 'Un familiar lejos que centraliza noticias si las líneas locales caen.' },
+  { k: 'telContacto', l: 'Teléfono del contacto exterior', h: 'Aprendéoslo de memoria todos, también los niños.', type: 'tel' },
+  { k: 'colegios', l: 'Colegios / institutos', h: 'Nombre, teléfono y quién recoge a cada niño si los padres no pueden.', area: true },
+  { k: 'trabajos', l: 'Lugares de trabajo', h: 'Dirección y teléfono de cada adulto.', area: true },
+  { k: 'vecinos', l: 'Vecinos de confianza', h: 'Quién tiene llave, quién necesita ayuda (mayores, movilidad reducida).', area: true }
+];
+var PLAN_FIELDS_2 = [
+  { k: 'gas', l: 'Llave del gas', h: 'Dónde está y cómo se cierra.' },
+  { k: 'agua', l: 'Llave de paso del agua', h: 'Dónde está y cómo se cierra.' },
+  { k: 'luz', l: 'Cuadro eléctrico', h: 'Qué interruptor corta toda la casa.' },
+  { k: 'radio', l: 'Emisoras de radio locales', h: 'Buscad en vuestra radio y apuntad las frecuencias FM/AM de RNE y Canal Sur Radio.' },
+  { k: 'sanidad', l: 'Centro de salud y hospital de referencia', h: 'Dirección y teléfono.' },
+  { k: 'kitSitio', l: 'Dónde guardáis el kit y las mochilas', h: 'Que lo sepan todos, también los niños.' },
+  { k: 'mascotasPlan', l: 'Plan para las mascotas', h: 'Quién la coge, transportín, a dónde iría.' },
+  { k: 'notas', l: 'Otras notas', h: 'Lo que necesitéis recordar.', area: true }
+];
+var DRILLS = [
+  { k: 'esalert', t: 'Comprobado que todos los móviles reciben ES-Alert', h: 'iPhone con iOS 15.6 o superior; en Android, revisad «Alertas de emergencia inalámbricas».' },
+  { k: 'app112', t: 'App 112 Andalucía instalada en los móviles de los adultos', h: 'Envía vuestra ubicación al centro de emergencias.' },
+  { k: 'llamar112', t: 'Los niños saben llamar al 112 y decir su dirección' },
+  { k: 'cortes', t: 'Todos los adultos saben cerrar gas, agua y luz' },
+  { k: 'rutaAlta', t: 'Recorrido a pie hasta la zona alta hecho y cronometrado' },
+  { k: 'simCasa', t: 'Simulacro de salida de casa con mochilas (ver «Simulacro»)' },
+  { k: 'botiquin', t: 'Al menos un adulto con curso de primeros auxilios' },
+  { k: 'papel', t: 'Plan impreso en la mochila y en la nevera' }
+];
+
+var QUIZ = [
+  { q: 'Estáis en la playa de La Puntilla y notáis un terremoto tan fuerte que cuesta mantenerse de pie. ¿Qué hacéis?', o: ['Esperar al mensaje de ES-Alert para saber si hay maremoto', 'Salir de la playa a pie enseguida hacia una zona alta o un edificio alto', 'Ir a por el coche al aparcamiento'], a: 1, e: 'Un terremoto fuerte en la costa es ya el aviso. No esperéis: a pie hacia lo alto. El coche provoca atascos.' },
+  { q: 'El mar se retira de golpe y deja la arena al descubierto. ¿Qué significa?', o: ['Es marea baja, buen momento para coger conchas', 'Puede llegar un maremoto: hay que alejarse ya', 'Que viene una tormenta'], a: 1, e: 'La retirada anómala del mar es una señal natural de maremoto. Hay que irse inmediatamente.' },
+  { q: 'Ha pasado la primera ola de un maremoto y parece que todo está tranquilo. ¿Volvemos a casa?', o: ['Sí, ya ha pasado', 'No, pueden llegar más olas durante horas; esperamos a que lo digan las autoridades', 'Solo a por las cosas importantes'], a: 1, e: 'Los maremotos son series de olas y la primera no suele ser la mayor.' },
+  { q: 'Empieza un terremoto y estás en tu habitación. ¿Qué haces?', o: ['Agacharme, cubrirme bajo la mesa y agarrarme', 'Correr escaleras abajo', 'Meterme en el ascensor'], a: 0, e: 'Agáchate, cúbrete y agárrate. Durante la sacudida, salir corriendo es más peligroso.' },
+  { q: 'Hay aviso rojo por lluvias y el garaje empieza a inundarse. ¿Bajamos a sacar el coche?', o: ['Sí, rápido antes de que suba más', 'No, nunca se baja a garajes ni sótanos con inundación', 'Solo un adulto'], a: 1, e: 'El agua puede subir en segundos y las puertas no se abren por la presión. El coche se repone; la vida no.' },
+  { q: 'Suena una alarma fuerte en el móvil con un mensaje de Protección Civil. ¿Qué hacemos?', o: ['Leerlo enseguida y seguir sus instrucciones', 'Quitar el sonido y seguir con lo nuestro', 'Reenviarlo a todo el mundo por WhatsApp'], a: 0, e: 'Es ES-Alert: llega a todos los móviles de la zona en peligro. Leedlo y actuad.' },
+  { q: 'Os piden confinaros por una nube tóxica. Vuestro hermano está en el colegio. ¿Vais a buscarlo?', o: ['Sí, corriendo', 'No: el colegio tiene su plan y allí está protegido', 'Solo si está cerca'], a: 1, e: 'Salir a la calle os pondría en peligro. Los centros educativos se confinan y protegen a los alumnos.' },
+  { q: 'Se va la luz en toda la ciudad. ¿Cuál es la mejor forma de enterarse de qué pasa?', o: ['La radio a pilas', 'Llamar varias veces al 112 para preguntar', 'Esperar a que vuelva internet'], a: 0, e: 'La radio funciona aunque caigan las redes. El 112 es solo para emergencias reales.' },
+  { q: 'Hace 42 °C. El abuelo está confuso, muy caliente y sin sudar. ¿Qué hacemos?', o: ['Darle un café', 'Llamar al 112, llevarlo a la sombra y refrescarlo con agua', 'Dejarle dormir la siesta'], a: 1, e: 'Son signos de golpe de calor, una emergencia médica.' }
+];
+
+var PHONES = [
+  { n: '112', t: 'Emergencias', d: 'Cualquier emergencia. Gratuito, sin saldo y desde cualquier móvil.', main: true },
+  { n: '061', t: 'Urgencias sanitarias', d: 'Emergencias sanitarias en Andalucía (también por el 112).' },
+  { n: '955 54 50 60', t: 'Salud Responde', d: 'Información sanitaria y cita, Junta de Andalucía.' },
+  { n: '062', t: 'Guardia Civil' },
+  { n: '091', t: 'Policía Nacional' },
+  { n: '092', t: 'Policía Local' },
+  { n: '085', t: 'Bomberos', d: 'Consorcio de Bomberos de la Provincia de Cádiz.' },
+  { n: '91 562 04 20', t: 'Información Toxicológica', d: 'Intoxicaciones, 24 horas.' },
+  { n: '900 200 999', t: 'Salvamento Marítimo', d: 'Emergencias en el mar (también canal 16 VHF).' }
+];
+
+var LINKS = [
+  { g: 'Unión Europea', u: 'https://commission.europa.eu/topics/preparedness_en', t: 'Estrategia de la Unión de la Preparación (Comisión Europea)', d: 'Marzo de 2025: objetivo de autosuficiencia mínima de 72 horas para la población.' },
+  { g: 'Unión Europea', u: 'https://civil-protection-humanitarian-aid.ec.europa.eu/what/civil-protection/preparedness_en', t: 'Protección Civil Europea: preparación', d: 'Mecanismo Europeo de Protección Civil y recomendaciones.' },
+  { g: 'España', u: 'https://www.proteccioncivil.es', t: 'Dirección General de Protección Civil y Emergencias', d: 'Consejos de autoprotección y ES-Alert.' },
+  { g: 'España', u: 'https://www.interior.gob.es/opencms/pdf/archivos-y-documentacion/documentacion-y-publicaciones/publicaciones-descargables/proteccion-civil/Guia_de_informacion_riesgo_tsunamis_126230890.pdf', t: 'Guía de información al ciudadano ante el riesgo de maremotos (PDF)', d: 'Ministerio del Interior.' },
+  { g: 'España', u: 'https://www.interior.gob.es/opencms/es/detalle/articulo/Interior-establece-las-senales-que-informaran-a-la-poblacion-ante-maremotos/', t: 'Señales de evacuación ante maremotos', d: 'Ministerio del Interior.' },
+  { g: 'España', u: 'https://www.interior.gob.es/opencms/es/detalle/articulo/El-sistema-de-avisos-a-la-poblacion-ante-emergencias-estara-operativo-desde-manana-en-toda-Espana/', t: 'Sistema de avisos ES-Alert', d: 'Operativo en toda España desde febrero de 2023.' },
+  { g: 'España', u: 'https://www.aemet.es/es/eltiempo/prediccion/avisos', t: 'AEMET · Avisos meteorológicos (Meteoalerta)', d: 'Avisos amarillo, naranja y rojo por zona.' },
+  { g: 'España', u: 'https://www.ign.es/web/resources/sismologia/tproximos/sismotectonica/pag_sismotectonicas/descargas/ZONAS_SISMOTECTONICAS_GOLFOCADIZ-GORRINGE.pdf', t: 'IGN · Zona sismotectónica Golfo de Cádiz-Gorringe (PDF)', d: 'Terremotos históricos de la zona.' },
+  { g: 'Andalucía', u: 'https://www.juntadeandalucia.es/temas/seguridad/emergencias/que-hacer.html', t: 'Junta de Andalucía · Qué hacer en situaciones de emergencia', d: 'Consejos y app 112 Andalucía.' },
+  { g: 'Andalucía', u: 'https://www.juntadeandalucia.es/sites/default/files/2023-06/Copia%20de%20plan%20de%20emergencia%20ante%20el%20riesgo%20de%20maremotos%20en%20andaluc%C3%ADa.pdf', t: 'Plan de Emergencia ante el Riesgo de Maremotos en Andalucía (PDF)', d: 'Aprobado en junio de 2023. Incluye a El Puerto de Santa María.' },
+  { g: 'El Puerto', u: 'https://www.elpuertodesantamaria.es', t: 'Ayuntamiento de El Puerto de Santa María', d: 'Plan de Emergencia Municipal y avisos locales.' },
+  { g: 'Otras guías', u: 'https://dsp.interior.gencat.cat/handle/20.500.14007/5455', t: 'Campaña «Kit d’emergències» (Generalitat de Catalunya, 2025)', d: 'Ejemplo de kit de 72 horas de una administración española.' },
+  { g: 'Otras guías', u: 'https://www.ocu.org/consumo-familia/consumo-colaborativo/consejos/kit-emergencia-que-tener', t: 'OCU · Qué debe tener un kit de emergencia', d: 'Guía de consumo.' }
+];
+
+/* ============================================================
+   ESTADO Y PERSISTENCIA
+   ============================================================ */
+var state = loadLocal() || defaultState();
+var ui = { view: 'inicio', kind: 'casa', pendingOnly: false, openProto: null, quizI: 0, quizScore: 0, quizAnswered: false, timerStart: 0, timerRaf: 0, timerElapsed: 0, resetAsk: false };
+
+function normalize(s) {
+  var d = defaultState();
+  if (!s || typeof s !== 'object') return d;
+  return {
+    v: 1,
+    updatedAt: +s.updatedAt || 0,
+    days: [3, 7, 14].indexOf(+s.days) >= 0 ? +s.days : 3,
+    pets: Math.max(0, Math.min(10, +s.pets || 0)),
+    members: Array.isArray(s.members) ? s.members.filter(Boolean).map(function (m) { return { id: String(m.id || uid()), name: String(m.name || ''), group: GROUPS[m.group] ? m.group : 'adulto', task: String(m.task || ''), health: String(m.health || '') }; }) : d.members,
+    checked: s.checked && typeof s.checked === 'object' ? s.checked : {},
+    plan: s.plan && typeof s.plan === 'object' ? s.plan : {},
+    drills: s.drills && typeof s.drills === 'object' ? s.drills : {},
+    pantry: Array.isArray(s.pantry) ? s.pantry.filter(Boolean).map(function (p) { return { id: String(p.id || uid()), name: String(p.name || ''), qty: String(p.qty || ''), exp: String(p.exp || '') }; }) : [],
+    drillTimes: Array.isArray(s.drillTimes) ? s.drillTimes.slice(-10) : []
+  };
+}
+function loadLocal() {
+  try { var raw = localStorage.getItem(STORE_KEY); return raw ? normalize(JSON.parse(raw)) : null; } catch (e) { return null; }
+}
+function saveLocal() {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) { /* almacenamiento no disponible */ }
+}
+function commit(opts) {
+  state.updatedAt = Date.now();
+  saveLocal();
+  scheduleRemote();
+  if (!opts || !opts.silent) renderAll();
+}
+
+/* Sincronización familiar opcional (solo dentro de claude.ai) */
+var remote = { doc: null, writing: false, again: false, timer: 0, status: 'local' };
+function setSync(s) {
+  remote.status = s;
+  var el = document.getElementById('sync');
+  var map = {
+    local: 'El Puerto de Santa María · Cádiz',
+    connecting: 'Conectando con la familia…',
+    synced: '<b>●</b> Sincronizado con la familia',
+    saving: 'Guardando…',
+    slow: 'Sin conexión · guardado en este dispositivo',
+    error: 'Guardado solo en este dispositivo'
+  };
+  el.innerHTML = map[s] || map.local;
+  var pn = document.getElementById('privacy-note');
+  if (pn) pn.textContent = (s === 'local' || s === 'error')
+    ? 'Lo que escribís aquí se guarda en este dispositivo. No pongáis números de DNI, contraseñas ni datos bancarios.'
+    : 'Lo que escribís aquí se comparte con todas las personas que tienen acceso a esta app. No pongáis números de DNI, contraseñas ni datos bancarios.';
+}
+function scheduleRemote() {
+  if (!remote.doc) return;
+  clearTimeout(remote.timer);
+  remote.timer = setTimeout(pushRemote, 1200);
+}
+function pushRemote() {
+  if (!remote.doc) return;
+  if (remote.writing) { remote.again = true; return; }
+  remote.writing = true;
+  setSync('saving');
+  remote.doc.set({ updatedAt: state.updatedAt, json: JSON.stringify(state) }).then(function () {
+    setSync('synced');
+  }).catch(function () {
+    setSync('error');
+  }).then(function () {
+    remote.writing = false;
+    if (remote.again) { remote.again = false; pushRemote(); }
+  });
+}
+function initRemote() {
+  if (!window.claude || typeof window.claude.use !== 'function') return;
+  window.claude.use('db').then(function (db) {
+    if (!db) return;
+    var ref;
+    try { ref = db.doc('familia/estado'); } catch (e) { return; }
+    setSync('connecting');
+    var slow = setTimeout(function () { setSync('slow'); }, 10000);
+    ref.get().then(function (snap) {
+      clearTimeout(slow);
+      remote.doc = ref;
+      var r = readSnap(snap);
+      if (r && r.updatedAt > state.updatedAt) { state = r; saveLocal(); renderAll(); setSync('synced'); }
+      else if (state.updatedAt > 0 && (!r || state.updatedAt > r.updatedAt)) { pushRemote(); }
+      else setSync('synced');
+      ref.onSnapshot(function (s) {
+        var rr = readSnap(s);
+        if (rr && rr.updatedAt > state.updatedAt) { state = rr; saveLocal(); renderAll(); }
+        if (!s.metadata || !s.metadata.fromCache) { if (!remote.writing) setSync('synced'); }
+      }, function () { setSync('error'); });
+    }).catch(function () { clearTimeout(slow); setSync('error'); });
+  }).catch(function () { /* sin sincronización */ });
+}
+function readSnap(snap) {
+  if (!snap || !snap.exists) return null;
+  try { var d = snap.data(); return d && typeof d.json === 'string' ? normalize(JSON.parse(d.json)) : null; } catch (e) { return null; }
+}
+
+/* ============================================================
+   UTILIDADES
+   ============================================================ */
+function $(id) { return document.getElementById(id); }
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function toast(msg) {
+  var t = $('toast'); t.textContent = msg; t.hidden = false;
+  clearTimeout(toast._t); toast._t = setTimeout(function () { t.hidden = true; }, 2600);
+}
+function visibleItems(kind) {
+  var c = ctx();
+  return KIT.filter(function (it) { return (!kind || it.kind === kind) && (!it.when || it.when(c)); });
+}
+function lastSunday(year, month) { var d = new Date(year, month + 1, 0); d.setDate(d.getDate() - d.getDay()); return d; }
+function nextReview() {
+  var now = new Date(); now.setHours(0, 0, 0, 0);
+  var y = now.getFullYear();
+  var cands = [lastSunday(y, 2), lastSunday(y, 9), lastSunday(y + 1, 2)];
+  for (var i = 0; i < cands.length; i++) if (cands[i] >= now) return cands[i];
+  return cands[2];
+}
+function daysUntil(dateStr) {
+  if (!dateStr) return null;
+  var p = dateStr.split('-'); if (p.length !== 3) return null;
+  var d = new Date(+p[0], +p[1] - 1, +p[2]); var now = new Date(); now.setHours(0, 0, 0, 0);
+  return Math.round((d - now) / 86400000);
+}
+function fmtDate(d) { return d.toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' }); }
+function fmtDateStr(s) { var p = (s || '').split('-'); if (p.length !== 3) return s || ''; return p[2] + '/' + p[1] + '/' + p[0]; }
+var isFramed = (function () { try { return window.self !== window.top; } catch (e) { return true; } })();
+
+/* ============================================================
+   PUNTUACIÓN
+   ============================================================ */
+function scores() {
+  var casa = visibleItems('casa'), moch = visibleItems('mochila');
+  var cnt = function (arr) { return arr.filter(function (it) { return state.checked[it.id]; }).length; };
+  var planKeys = PLAN_FIELDS_1.concat(PLAN_FIELDS_2).map(function (f) { return f.k; }).filter(function (k) { return k !== 'notas'; });
+  var planDone = planKeys.filter(function (k) { return (state.plan[k] || '').trim(); }).length;
+  var drillDone = DRILLS.filter(function (d) { return state.drills[d.k]; }).length;
+  var s = {
+    casa: { done: cnt(casa), total: casa.length },
+    moch: { done: cnt(moch), total: moch.length },
+    plan: { done: planDone, total: planKeys.length },
+    drill: { done: drillDone, total: DRILLS.length }
+  };
+  var pct = function (o) { return o.total ? o.done / o.total : 0; };
+  s.total = Math.round((pct(s.casa) * 0.4 + pct(s.moch) * 0.25 + pct(s.plan) * 0.2 + pct(s.drill) * 0.15) * 100);
+  return s;
+}
+
+/* ============================================================
+   RENDER
+   ============================================================ */
+function renderAll() {
+  renderHome(); renderKit(); renderPlan(); renderProtos(); renderInfo(); renderPantry(); renderQuiz(); renderTimerLog(); renderResources();
+}
+
+function renderHome() {
+  var s = scores();
+  var p = s.total, r = 50, C = 2 * Math.PI * r, off = C * (1 - p / 100);
+  var col = p >= 75 ? 'var(--ok)' : p >= 40 ? 'var(--warn)' : 'var(--accent)';
+  $('ring').innerHTML = '<title id="ring-t">Preparación ' + p + ' %</title>' +
+    '<circle cx="60" cy="60" r="' + r + '" fill="none" stroke="var(--surface-2)" stroke-width="12"/>' +
+    '<circle cx="60" cy="60" r="' + r + '" fill="none" stroke="' + col + '" stroke-width="12" stroke-linecap="round" stroke-dasharray="' + C.toFixed(1) + '" stroke-dashoffset="' + off.toFixed(1) + '" transform="rotate(-90 60 60)"/>' +
+    '<text x="60" y="66" text-anchor="middle" font-size="34">' + p + '%</text>';
+  var label = p >= 75 ? 'Bien preparados. Mantened la revisión semestral.' : p >= 40 ? 'Vais por buen camino. Completad lo que falta del kit y del plan.' : 'Empezad por el agua, la radio, las linternas y el punto de encuentro.';
+  $('score-text').innerHTML = '<b>' + label + '</b>';
+  var rows = [['Reserva en casa', s.casa], ['Mochilas', s.moch], ['Plan familiar', s.plan], ['Prácticas', s.drill]];
+  $('score-bars').innerHTML = rows.map(function (rw) {
+    var pc = rw[1].total ? Math.round(rw[1].done / rw[1].total * 100) : 0;
+    return '<div class="bar-row"><span>' + rw[0] + '</span><div class="bar" role="progressbar" aria-valuenow="' + pc + '" aria-valuemin="0" aria-valuemax="100" aria-label="' + rw[0] + '"><span style="width:' + pc + '%"></span></div><span class="mono">' + rw[1].done + '/' + rw[1].total + '</span></div>';
+  }).join('');
+
+  // Próximos pasos: primeros elementos pendientes por prioridad
+  var steps = [];
+  var prio = ['agua_beber', 'luz_radio', 'luz_linterna', 'doc_efectivo', 'med_cronica', 'com_latas', 'moch_mochila', 'doc_copias', 'luz_powerbank', 'med_botiquin'];
+  var c = ctx();
+  if (!(state.plan.zonaAlta || '').trim()) steps.push('Decidid vuestra <a href="#plan">zona alta ante un maremoto</a> y haced el recorrido a pie.');
+  if (!(state.plan.puntoFuera || '').trim()) steps.push('Fijad un <a href="#plan">punto de encuentro fuera del barrio</a>.');
+  if (!state.drills.esalert) steps.push('Comprobad que todos los móviles reciben <a href="#recursos">ES-Alert</a>.');
+  prio.forEach(function (id) {
+    if (steps.length >= 5) return;
+    var it = KIT.filter(function (k) { return k.id === id; })[0];
+    if (it && !state.checked[id] && (!it.when || it.when(c))) steps.push('Conseguid: <b>' + esc(it.t) + '</b>' + (it.q ? ' <span class="mono small">(' + esc(it.q(c)) + ')</span>' : '') + '.');
+  });
+  if (!steps.length) steps.push('Todo lo esencial está listo. Revisad caducidades en la <a href="#despensa">despensa</a> y repetid el <a href="#simulacro">simulacro</a>.');
+  $('next-steps').innerHTML = steps.slice(0, 5).map(function (x) { return '<li><span>' + x + '</span></li>'; }).join('');
+
+  // Revisión
+  var nr = nextReview(); var dd = Math.round((nr - new Date().setHours(0, 0, 0, 0)) / 86400000);
+  var exp = state.pantry.filter(function (p) { var d = daysUntil(p.exp); return d !== null && d < 0; }).length;
+  var soon = state.pantry.filter(function (p) { var d = daysUntil(p.exp); return d !== null && d >= 0 && d <= 60; }).length;
+  $('review-box').innerHTML = '<div><div class="eyebrow">Próxima revisión</div><div class="big">' + fmtDate(nr) + '</div><div class="small muted">en ' + dd + ' días · cambio de hora</div></div>' +
+    '<div class="btn-row">' + (exp ? '<span class="pill crit">' + exp + ' caducado' + (exp > 1 ? 's' : '') + '</span>' : '') + (soon ? '<span class="pill warn">' + soon + ' caduca' + (soon > 1 ? 'n' : '') + ' pronto</span>' : '') + (!exp && !soon ? '<span class="pill ok">Despensa al día</span>' : '') + '<a class="btn ghost" href="#despensa">Ver despensa</a></div>';
+
+  $('hazard-grid').innerHTML = PROTOS.map(function (p) {
+    return '<a class="hazard" href="#p-' + p.id + '"><span class="ico">' + icon(p.i) + '</span><span><strong>' + esc(p.t) + '</strong><span class="small">' + esc(p.short) + '</span><span class="pill ' + p.level + '">' + esc(p.levelT) + '</span></span></a>';
+  }).join('');
+}
+
+function renderKit() {
+  var c = ctx();
+  $('family-strip').innerHTML = state.members.map(function (m) {
+    return '<span class="member-chip"><span class="av">' + esc((m.name || '?').trim().charAt(0).toUpperCase() || '?') + '</span>' + esc(m.name || 'Sin nombre') + ' <span class="muted small">· ' + esc(GROUPS[m.group].label) + '</span></span>';
+  }).join('') + (c.pets ? '<span class="member-chip"><span class="av">M</span>' + c.pets + ' mascota' + (c.pets > 1 ? 's' : '') + '</span>' : '');
+  Array.prototype.forEach.call($('days-seg').children, function (b) { b.setAttribute('aria-pressed', String(+b.dataset.days === state.days)); });
+  Array.prototype.forEach.call($('kind-seg').children, function (b) { b.setAttribute('aria-pressed', String(b.dataset.kind === ui.kind)); });
+  $('calc').innerHTML =
+    '<div class="stat"><b class="mono">' + c.totalL + ' L</b><span>agua total para ' + c.days + ' días (' + c.drinkL + ' beber + ' + c.hygL + ' higiene)</span></div>' +
+    '<div class="stat"><b class="mono">' + c.summerL + ' L</b><span>con calor de verano (+50 %)</span></div>' +
+    '<div class="stat"><b class="mono">' + Math.ceil(c.totalL / 5) + '</b><span>garrafas de 5 L</span></div>' +
+    '<div class="stat"><b class="mono">' + (c.n * c.days * 3) + '</b><span>comidas sin cocinar (3 al día por persona)</span></div>';
+  $('kind-desc').textContent = ui.kind === 'casa'
+    ? 'Reserva en casa: para aguantar confinados o sin suministros (apagón, temporal, nube tóxica). Guardadla en un lugar fresco, seco y accesible.'
+    : 'Mochila de evacuación: una por persona, junto a la puerta, para salir en menos de 5 minutos (maremoto, incendio, inundación). Que no pese más del 10-15 % del peso de quien la lleva.';
+  $('pending-btn').textContent = ui.pendingOnly ? 'Ver todo' : 'Ver solo lo que falta';
+  $('pending-btn').setAttribute('aria-pressed', String(ui.pendingOnly));
+
+  var items = visibleItems(ui.kind);
+  var byCat = {};
+  items.forEach(function (it) { (byCat[it.cat] = byCat[it.cat] || []).push(it); });
+  var html = Object.keys(byCat).map(function (cat) {
+    var list = byCat[cat];
+    var done = list.filter(function (it) { return state.checked[it.id]; }).length;
+    var shown = ui.pendingOnly ? list.filter(function (it) { return !state.checked[it.id]; }) : list;
+    if (!shown.length) return '';
+    return '<div class="panel cat" id="cat-' + cat + '"><div class="panel-head"><div class="cat-title">' + icon(CATS[cat].i, 22) + '<h3>' + esc(CATS[cat].t) + '</h3></div><span class="pill ' + (done === list.length ? 'ok' : 'neutral') + ' count">' + done + '/' + list.length + '</span></div><div class="panel-body"><ul class="items">' +
+      shown.map(function (it) {
+        var on = !!state.checked[it.id];
+        return '<li class="item' + (on ? ' done' : '') + '"><input type="checkbox" id="k-' + it.id + '" data-check="' + it.id + '"' + (on ? ' checked' : '') + '><div><label for="k-' + it.id + '">' + esc(it.t) + '</label>' + (it.n ? '<div class="note">' + esc(it.n) + '</div>' : '') + '</div>' + (it.q ? '<span class="qty">' + esc(it.q(c)) + '</span>' : '<span></span>') + '</li>';
+      }).join('') + '</ul></div></div>';
+  }).join('');
+  $('kit-list').innerHTML = html || '<div class="card"><h3>¡Todo listo!</h3><p class="muted">No queda nada pendiente en esta lista.</p></div>';
+}
+
+function renderPlan() {
+  var mm = $('members');
+  var focusId = document.activeElement && document.activeElement.id;
+  mm.innerHTML = state.members.map(function (m, i) {
+    return '<div class="member-row">' +
+      '<div class="field"><label for="mn-' + m.id + '">Nombre</label><input type="text" id="mn-' + m.id + '" data-member="' + m.id + '" data-field="name" value="' + esc(m.name) + '"></div>' +
+      '<div class="field"><label for="mg-' + m.id + '">Edad</label><select id="mg-' + m.id + '" data-member="' + m.id + '" data-field="group">' + Object.keys(GROUPS).map(function (g) { return '<option value="' + g + '"' + (g === m.group ? ' selected' : '') + '>' + GROUPS[g].label + '</option>'; }).join('') + '</select></div>' +
+      '<div class="field wide"><label for="mt-' + m.id + '">Su tarea al evacuar</label><input type="text" id="mt-' + m.id + '" data-member="' + m.id + '" data-field="task" value="' + esc(m.task) + '" placeholder="Ej.: coge la radio y el botiquín"></div>' +
+      '<button type="button" class="btn ghost" data-action="del-member" data-id="' + m.id + '" aria-label="Quitar a ' + esc(m.name || 'esta persona') + '" style="color:var(--crit)">Quitar</button>' +
+      '<div class="field wide" style="grid-column:1/-1"><label for="mh-' + m.id + '">Salud: alergias, medicación, necesidades</label><input type="text" id="mh-' + m.id + '" data-member="' + m.id + '" data-field="health" value="' + esc(m.health) + '" placeholder="Ej.: alergia a la penicilina; asma (inhalador)"></div>' +
+      '</div>';
+  }).join('') || '<p class="muted">Añadid a las personas que viven en casa.</p>';
+  $('pets').value = state.pets;
+  var fieldHtml = function (f) {
+    var v = esc(state.plan[f.k] || '');
+    var input = f.area
+      ? '<textarea id="pf-' + f.k + '" data-plan="' + f.k + '">' + v + '</textarea>'
+      : '<input type="' + (f.type || 'text') + '" id="pf-' + f.k + '" data-plan="' + f.k + '" value="' + v + '">';
+    return '<div class="field"><label for="pf-' + f.k + '">' + esc(f.l) + '</label>' + input + '<span class="hint">' + esc(f.h) + '</span></div>';
+  };
+  $('plan-fields-1').innerHTML = PLAN_FIELDS_1.map(fieldHtml).join('');
+  $('plan-fields-2').innerHTML = PLAN_FIELDS_2.map(fieldHtml).join('');
+  $('drills').innerHTML = DRILLS.map(function (d) {
+    return '<div class="drill"><input type="checkbox" id="d-' + d.k + '" data-drill="' + d.k + '"' + (state.drills[d.k] ? ' checked' : '') + '><div><label for="d-' + d.k + '"><b>' + esc(d.t) + '</b></label>' + (d.h ? '<div class="small muted">' + esc(d.h) + '</div>' : '') + '</div></div>';
+  }).join('');
+  $('reset-zone').innerHTML = ui.resetAsk
+    ? '<span class="small">¿Seguro? Se borrará todo lo guardado.</span><button type="button" class="btn" data-action="reset-yes" style="border-color:var(--crit);color:var(--crit)">Sí, borrar</button><button type="button" class="btn ghost" data-action="reset-no">Cancelar</button>'
+    : '<button type="button" class="btn ghost" data-action="reset-ask" style="color:var(--crit)">Borrar todos los datos</button>';
+  if (focusId && $(focusId) && focusId !== 'main') { try { var el = $(focusId); el.focus(); if (el.setSelectionRange && el.type === 'text') { var l = el.value.length; el.setSelectionRange(l, l); } } catch (e) { } }
+}
+
+function renderProtos() {
+  $('proto-list').innerHTML = PROTOS.map(function (p) {
+    var phase = function (cls, title, arr) { return '<div class="phase ' + cls + '"><h4>' + title + '</h4><ul>' + arr.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>'; };
+    return '<details class="proto" id="p-' + p.id + '"' + (ui.openProto === p.id ? ' open' : '') + '><summary><span class="ico">' + icon(p.i, 28) + '</span><span style="min-width:0"><h3>' + esc(p.t) + '</h3><span class="pill ' + p.level + '" style="margin-top:6px">' + esc(p.levelT) + '</span></span><span class="chev">' + icon('chev') + '</span></summary>' +
+      '<div class="proto-body"><p class="key-line">' + esc(p.key) + '</p><div class="local-box">' + p.local + '</div><div class="phases">' + phase('antes', 'Antes', p.antes) + phase('durante', 'Durante', p.durante) + phase('despues', 'Después', p.despues) + '</div><p class="src">Fuentes: ' + esc(p.src) + '</p></div></details>';
+  }).join('');
+}
+
+function renderInfo() {
+  var c = ctx();
+  var html = '';
+
+  // 1. Agua para la familia
+  var bottles = Math.ceil(c.totalL / 5);
+  var bottleSvg = '<svg viewBox="0 0 22 34" aria-hidden="true"><rect x="7" y="1" width="8" height="4" rx="1" fill="var(--sea)"/><rect x="2" y="5" width="18" height="28" rx="4" fill="var(--sea-soft)" stroke="var(--sea)" stroke-width="1.5"/><rect x="2" y="15" width="18" height="18" rx="4" fill="var(--sea)" opacity=".55"/></svg>';
+  html += '<div class="info"><span class="eyebrow">Agua</span><h3>' + c.totalL + ' litros para ' + c.n + ' personas y ' + c.days + ' días</h3><p class="small muted">Cada garrafa son 5 L. Cambiad los días en «Kit 72 h».</p><div class="bottles" role="img" aria-label="' + bottles + ' garrafas de 5 litros">' + new Array(bottles + 1).join(bottleSvg) + '</div>' +
+    '<div class="calc"><div class="stat"><b class="mono">2 L</b><span>beber y cocinar, por persona y día</span></div><div class="stat"><b class="mono">1 L</b><span>higiene básica, por persona y día</span></div><div class="stat"><b class="mono">+50 %</b><span>en verano o con calor</span></div></div></div>';
+
+  // 2. Tiempo de reacción ante un maremoto
+  html += '<div class="info wide"><span class="eyebrow">Maremoto en la Bahía de Cádiz</span><h3>El tiempo corre desde el terremoto</h3><div class="svg-scroll"><svg viewBox="0 0 600 210" role="img" aria-label="Línea de tiempo: terremoto en el minuto 0, evacuación inmediata, llegada estimada de la ola entre 45 y 60 minutos">' +
+    '<rect x="40" y="92" width="520" height="14" rx="7" fill="var(--surface-2)"/>' +
+    '<rect x="40" y="92" width="260" height="14" rx="7" fill="var(--ok)"/>' +
+    '<rect x="300" y="92" width="130" height="14" fill="var(--warn)"/>' +
+    '<rect x="430" y="92" width="130" height="14" rx="7" fill="var(--crit)"/>' +
+    [0, 15, 30, 45, 60].map(function (m) { var x = 40 + m / 60 * 520; return '<line x1="' + x + '" y1="84" x2="' + x + '" y2="114" stroke="var(--ink)" stroke-width="1.5"/><text x="' + x + '" y="132" text-anchor="middle" class="svg-label">' + m + ' min</text>'; }).join('') +
+    '<text x="40" y="40" class="svg-display" font-size="20">Terremoto</text><text x="40" y="60" class="svg-text" font-size="12">o retirada del mar</text>' +
+    '<text x="170" y="40" class="svg-display" font-size="20">Evacuad a pie</text><text x="170" y="60" class="svg-text" font-size="12">sin esperar al aviso</text>' +
+    '<text x="430" y="40" class="svg-display" font-size="20" style="fill:var(--crit)">Llegada estimada</text><text x="430" y="60" class="svg-text" font-size="12">45-60 min (puede ser menos)</text>' +
+    '<path d="M40 70v18M170 70l0 18M430 70v18" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="3 3"/>' +
+    '<text x="40" y="168" class="svg-text" font-size="13" font-weight="700">Objetivo: estar en zona alta o en una 4.ª planta en menos de 15-20 minutos.</text>' +
+    '<text x="40" y="190" class="svg-text" font-size="12" style="fill:var(--muted)">Las olas siguen llegando durante horas. No bajéis hasta que lo digan las autoridades.</text>' +
+    '</svg></div></div>';
+
+  // 3. Mochila de evacuación
+  html += '<div class="info wide"><span class="eyebrow">Mochila de evacuación</span><h3>Qué va en cada bolsillo</h3><div class="svg-scroll"><svg viewBox="0 0 600 330" role="img" aria-label="Esquema de una mochila de evacuación con cuatro zonas: bolsillo superior para documentos, efectivo y contactos; compartimento principal con agua, comida, ropa y manta; bolsillo frontal con botiquín y medicinas; laterales con linterna, radio y silbato">' +
+    '<path d="M230 70 q70-60 140 0" fill="none" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/>' +
+    '<rect x="200" y="70" width="200" height="240" rx="34" fill="var(--sea-soft)" stroke="var(--ink)" stroke-width="3"/>' +
+    '<rect x="215" y="82" width="170" height="50" rx="16" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/>' +
+    '<rect x="225" y="200" width="150" height="90" rx="18" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/>' +
+    '<rect x="180" y="160" width="28" height="90" rx="10" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/>' +
+    '<rect x="392" y="160" width="28" height="90" rx="10" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/>' +
+    '<text x="300" y="112" text-anchor="middle" class="svg-display" font-size="18">1</text><text x="300" y="170" text-anchor="middle" class="svg-display" font-size="18">2</text><text x="300" y="250" text-anchor="middle" class="svg-display" font-size="18">3</text><text x="194" y="210" text-anchor="middle" class="svg-display" font-size="18">4</text><text x="406" y="210" text-anchor="middle" class="svg-display" font-size="18">4</text>' +
+    '<g class="svg-text" font-size="13"><text x="20" y="80" font-weight="700">1 · Bolsillo superior</text><text x="20" y="98">Documentos en bolsa estanca,</text><text x="20" y="114">efectivo, llaves, contactos</text>' +
+    '<text x="430" y="80" font-weight="700">2 · Principal</text><text x="430" y="98">Agua 1,5 L, comida 1 día,</text><text x="430" y="114">muda, chubasquero, manta</text>' +
+    '<text x="430" y="270" font-weight="700">3 · Bolsillo frontal</text><text x="430" y="288">Botiquín, medicinas 3 días,</text><text x="430" y="304">mascarilla FFP2</text>' +
+    '<text x="20" y="270" font-weight="700">4 · Laterales</text><text x="20" y="288">Linterna frontal, radio,</text><text x="20" y="304">silbato, powerbank</text></g>' +
+    '<path d="M160 100h55M385 100h40M375 255h50M180 255h-25" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="3 3"/>' +
+    '</svg></div><p class="small muted">Peso máximo recomendado: 10-15 % del peso de quien la lleva. Revisadla cada 6 meses.</p></div>';
+
+  // 4. Terremoto: agáchate, cúbrete, agárrate
+  var person = function (pose) {
+    if (pose === 1) return '<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="22" r="7" fill="var(--ink)"/><path d="M20 52l6-14h12l6 14M26 38l-2-6 8-4 8 4-2 6" fill="none" stroke="var(--ink)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 58h52" stroke="var(--muted)" stroke-width="2"/></svg>';
+    if (pose === 2) return '<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="14" width="52" height="6" rx="2" fill="var(--sea)"/><path d="M10 20v38M54 20v38" stroke="var(--sea)" stroke-width="4"/><circle cx="30" cy="36" r="6" fill="var(--ink)"/><path d="M22 56l4-10h12l4 10M24 34q6-8 14 0" fill="none" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/></svg>';
+    return '<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="14" width="52" height="6" rx="2" fill="var(--sea)"/><path d="M10 20v38M54 20v38" stroke="var(--sea)" stroke-width="4"/><circle cx="28" cy="38" r="6" fill="var(--ink)"/><path d="M20 58l4-10h10l4 10M34 44l12-18" fill="none" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/><circle cx="47" cy="24" r="3" fill="var(--accent)"/></svg>';
+  };
+  html += '<div class="info"><span class="eyebrow">Terremoto</span><h3>Agáchate, cúbrete, agárrate</h3><div class="three-step"><div>' + person(1) + '<b>Agáchate</b><span>Al suelo antes de que te tire la sacudida</span></div><div>' + person(2) + '<b>Cúbrete</b><span>Bajo una mesa firme, protegiendo cabeza y cuello</span></div><div>' + person(3) + '<b>Agárrate</b><span>A la pata de la mesa hasta que pare</span></div></div><p class="small muted">Lejos de ventanas. Sin ascensor. Al terminar, si estás en la costa, piensa en maremoto.</p></div>';
+
+  // 5. Confinamiento
+  var conf = function (k) {
+    if (k === 1) return '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 30L32 12l22 18v24H10z" fill="var(--sea-soft)" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/><path d="M27 54V40h10v14" fill="var(--surface)" stroke="var(--ink)" stroke-width="3"/><path d="M48 46h-8m3-4l-4 4 4 4" stroke="var(--accent)" stroke-width="3" fill="none" stroke-linecap="round"/></svg>';
+    if (k === 2) return '<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="12" y="10" width="40" height="44" rx="2" fill="var(--sea-soft)" stroke="var(--ink)" stroke-width="3"/><path d="M32 10v44M12 32h40" stroke="var(--ink)" stroke-width="3"/><path d="M8 58h48" stroke="var(--accent)" stroke-width="5" stroke-linecap="round"/></svg>';
+    return '<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="24" width="44" height="30" rx="4" fill="var(--sea-soft)" stroke="var(--ink)" stroke-width="3"/><path d="M18 24l26-14" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/><circle cx="40" cy="39" r="7" fill="none" stroke="var(--ink)" stroke-width="3"/><path d="M17 34h10M17 42h10" stroke="var(--ink)" stroke-width="3"/></svg>';
+  };
+  html += '<div class="info"><span class="eyebrow">Nube tóxica, humo o accidente radiológico</span><h3>Confinamiento: entra, cierra, escucha</h3><div class="three-step"><div>' + conf(1) + '<b>Entra</b><span>En el edificio más cercano</span></div><div>' + conf(2) + '<b>Cierra</b><span>Puertas, ventanas y ventilación. Sella rendijas</span></div><div>' + conf(3) + '<b>Escucha</b><span>Radio y ES-Alert hasta el fin del aviso</span></div></div><p class="small muted">No vayáis a buscar a los niños al colegio: el centro los protege.</p></div>';
+
+  // 6. Avisos AEMET
+  html += '<div class="info"><span class="eyebrow">Avisos meteorológicos AEMET</span><h3>Qué significa cada color</h3><div class="aemet">' +
+    '<div class="aemet-row"><div class="aemet-sw" style="background:var(--aemet-y)">Amarillo</div><p>Riesgo para actividades expuestas (mar, montaña). Informaos y tened precaución.</p></div>' +
+    '<div class="aemet-row"><div class="aemet-sw" style="background:var(--aemet-o)">Naranja</div><p>Riesgo importante. Preparaos: revisad el kit, evitad desplazamientos innecesarios y seguid a Protección Civil.</p></div>' +
+    '<div class="aemet-row"><div class="aemet-sw" style="background:var(--aemet-r);color:#fff">Rojo</div><p>Riesgo extraordinario. Seguid estrictamente las instrucciones de las autoridades y no salgáis si no es imprescindible.</p></div>' +
+    '</div><p class="small muted">Las alertas graves llegan también por ES-Alert al móvil, con un sonido fuerte aunque esté en silencio.</p></div>';
+
+  // 7. Regla del contacto
+  html += '<div class="info"><span class="eyebrow">Comunicación</span><h3>Si las líneas se colapsan</h3><div class="svg-scroll"><svg viewBox="0 0 600 220" role="img" aria-label="Esquema: cada miembro de la familia envía un SMS al contacto fuera de la provincia, que reparte las noticias">' +
+    '<rect x="220" y="20" width="160" height="56" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>' +
+    '<text x="300" y="44" text-anchor="middle" class="svg-display" font-size="17">Contacto exterior</text><text x="300" y="64" text-anchor="middle" class="svg-label">fuera de la provincia</text>' +
+    state.members.slice(0, 6).map(function (m, i, arr) {
+      var w = 560 / arr.length, x = 20 + w * i + w / 2;
+      return '<path d="M' + x + ' 150 L300 76" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="4 4" fill="none"/><circle cx="' + x + '" cy="170" r="20" fill="var(--sea)"/><text x="' + x + '" y="176" text-anchor="middle" font-size="16" font-weight="700" style="fill:var(--bg)" font-family="var(--font-body)">' + esc((m.name || '?').charAt(0).toUpperCase()) + '</text><text x="' + x + '" y="210" text-anchor="middle" class="svg-label">' + esc((m.name || '').slice(0, 12)) + '</text>';
+    }).join('') +
+    '</svg></div><p class="small muted">Un SMS corto («Estoy bien, en casa de la abuela») llega antes que una llamada y no satura la red. El contacto de fuera reparte las noticias.</p></div>';
+
+  // 8. ES-Alert
+  html += '<div class="info"><span class="eyebrow">ES-Alert</span><h3>La alerta que suena aunque el móvil esté en silencio</h3><ul style="margin:0;padding-left:1.1rem;display:grid;gap:6px"><li>La envían Protección Civil y el 112 a todos los móviles que están en la zona de riesgo, sin necesidad de app ni de registro.</li><li>Funciona en toda España desde febrero de 2023. En el simulacro de maremoto de Cádiz (noviembre de 2025) llegó a toda la costa entre Sanlúcar y San Roque.</li><li>iPhone: iOS 15.6 o superior. Android: versiones recientes; revisad «Alertas de emergencia inalámbricas».</li><li>Los mensajes de prueba llevan la palabra «PRUEBA».</li></ul></div>';
+
+  $('info-grid').innerHTML = html;
+}
+
+function renderPantry() {
+  var rows = state.pantry.slice().sort(function (a, b) { return (a.exp || '9999').localeCompare(b.exp || '9999'); });
+  var exp = 0, soon = 0;
+  var body = rows.map(function (p) {
+    var d = daysUntil(p.exp), pill;
+    if (d === null) pill = '<span class="pill neutral">Sin fecha</span>';
+    else if (d < 0) { exp++; pill = '<span class="pill crit">Caducado</span>'; }
+    else if (d <= 60) { soon++; pill = '<span class="pill warn">' + d + ' días</span>'; }
+    else pill = '<span class="pill ok">OK</span>';
+    return '<tr><td>' + esc(p.name) + '</td><td>' + esc(p.qty) + '</td><td class="num">' + esc(fmtDateStr(p.exp)) + '</td><td>' + pill + '</td><td style="text-align:right"><button type="button" class="btn ghost" data-action="del-pantry" data-id="' + esc(p.id) + '" aria-label="Quitar ' + esc(p.name) + '">Quitar</button></td></tr>';
+  }).join('');
+  $('pantry-table').innerHTML = '<thead><tr><th>Producto</th><th>Cantidad</th><th>Caduca</th><th>Estado</th><th></th></tr></thead><tbody>' +
+    (body || '<tr><td colspan="5" class="muted">Aún no hay productos. Añadid el primero arriba: el agua, las conservas y las pilas son lo más importante.</td></tr>') + '</tbody>';
+  $('pantry-summary').innerHTML = (exp ? '<span class="pill crit">' + exp + ' caducado' + (exp > 1 ? 's' : '') + '</span> ' : '') + (soon ? '<span class="pill warn">' + soon + ' en menos de 60 días</span> ' : '') + '<span class="muted">' + rows.length + ' producto' + (rows.length === 1 ? '' : 's') + '</span>';
+}
+
+function renderQuiz() {
+  var el = $('quiz');
+  if (ui.quizI >= QUIZ.length) {
+    el.innerHTML = '<span class="eyebrow">Test ¿Qué harías?</span><h3>' + ui.quizScore + ' de ' + QUIZ.length + ' respuestas correctas</h3><p class="muted">' + (ui.quizScore === QUIZ.length ? '¡Perfecto! Toda la familia sabe qué hacer.' : 'Repasad juntos las respuestas falladas en «Qué hacer si…».') + '</p><div class="btn-row"><button type="button" class="btn primary" data-action="quiz-restart">Repetir el test</button></div>';
+    return;
+  }
+  var q = QUIZ[ui.quizI];
+  el.innerHTML = '<span class="eyebrow">Test ¿Qué harías? · ' + (ui.quizI + 1) + ' de ' + QUIZ.length + '</span><h3>' + esc(q.q) + '</h3><div class="quiz-opts">' +
+    q.o.map(function (o, i) {
+      var cls = '';
+      if (ui.quizAnswered !== false) { if (i === q.a) cls = ' right'; else if (i === ui.quizAnswered) cls = ' wrong'; }
+      return '<button type="button" class="quiz-opt' + cls + '" data-answer="' + i + '"' + (ui.quizAnswered !== false ? ' disabled' : '') + '>' + esc(o) + '</button>';
+    }).join('') + '</div>' +
+    (ui.quizAnswered !== false ? '<div class="feedback"><b>' + (ui.quizAnswered === q.a ? 'Correcto. ' : 'No exactamente. ') + '</b>' + esc(q.e) + '</div><div class="btn-row"><button type="button" class="btn dark" data-action="quiz-next">' + (ui.quizI + 1 < QUIZ.length ? 'Siguiente' : 'Ver resultado') + '</button></div>' : '');
+}
+
+function fmtTime(ms) { var s = Math.floor(ms / 1000); return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); }
+function renderTimerLog() {
+  var t = state.drillTimes || [];
+  $('timer-log').innerHTML = t.length ? '<div class="eyebrow" style="margin-top:6px">Vuestros tiempos</div><ul class="links">' + t.slice().reverse().map(function (r) {
+    return '<li style="grid-template-columns:1fr auto;display:grid"><span>' + esc(new Date(r.at).toLocaleDateString('es-ES', { day: 'numeric', month: 'short', year: 'numeric' })) + '</span><span class="mono"><b>' + fmtTime(r.ms) + '</b> ' + (r.ms <= 300000 ? '<span class="pill ok">objetivo</span>' : '<span class="pill warn">a mejorar</span>') + '</span></li>';
+  }).join('') + '</ul>' : '<p class="muted">Aún no habéis registrado ningún simulacro.</p>';
+}
+
+function renderResources() {
+  $('phones').innerHTML = PHONES.map(function (p) {
+    return '<div class="phone' + (p.main ? ' main' : '') + '"><div><div class="num">' + esc(p.n) + '</div><div style="font-weight:700">' + esc(p.t) + '</div></div><a class="btn' + (p.main ? '' : ' ghost') + '" href="tel:' + p.n.replace(/\s/g, '') + '" aria-label="Llamar al ' + esc(p.n) + '">Llamar</a>' + (p.d ? '<div class="small' + (p.main ? '' : ' muted') + '">' + esc(p.d) + '</div>' : '') + '</div>';
+  }).join('');
+  $('alerts-info').innerHTML = '<ul class="links">' +
+    '<li><b>ES-Alert</b><span class="small muted">Alertas de Protección Civil en el móvil. Llegan solas a la zona afectada, sin app.</span></li>' +
+    '<li><b>App 112 Andalucía</b><span class="small muted">Gratuita. Llamada o aviso con geolocalización al centro 112 de Andalucía. Útil si no podéis hablar.</span></li>' +
+    '<li><b>AEMET</b><span class="small muted">Avisos por lluvia, viento, oleaje y temperaturas en la web o la app de AEMET.</span></li>' +
+    '<li><b>Radio</b><span class="small muted">Con la red móvil caída, la radio es el canal oficial: RNE y Canal Sur Radio. Apuntad las frecuencias en el plan.</span></li>' +
+    '<li><b>Megafonía y sirenas</b><span class="small muted">Algunos municipios costeros de Cádiz las usan para avisar de maremotos. Atended a la Policía Local y Protección Civil.</span></li>' +
+    '</ul>';
+  var groups = {};
+  LINKS.forEach(function (l) { (groups[l.g] = groups[l.g] || []).push(l); });
+  $('links').innerHTML = Object.keys(groups).map(function (g) {
+    return '<li style="border-top:0;padding-bottom:0"><span class="eyebrow">' + esc(g) + '</span></li>' + groups[g].map(function (l) {
+      return '<li><a href="' + esc(l.u) + '" target="_blank" rel="noopener">' + esc(l.t) + '</a><span class="small muted">' + esc(l.d) + '</span></li>';
+    }).join('');
+  }).join('');
+}
+
+/* ============================================================
+   NAVEGACIÓN
+   ============================================================ */
+var VIEWS = ['inicio', 'kit', 'plan', 'protocolos', 'infografias', 'despensa', 'simulacro', 'recursos'];
+function route() {
+  var h = (location.hash || '').replace('#', '');
+  var target = null;
+  if (h.indexOf('p-') === 0) { ui.openProto = h.slice(2); showView('protocolos'); target = $(h); }
+  else showView(VIEWS.indexOf(h) >= 0 ? h : 'inicio');
+  if (target) { target.open = true; setTimeout(function () { target.scrollIntoView({ block: 'start' }); }, 30); }
+  else window.scrollTo(0, 0);
+}
+function showView(v) {
+  ui.view = v;
+  document.querySelectorAll('.view').forEach(function (s) { s.hidden = s.dataset.view !== v; });
+  document.querySelectorAll('.tab').forEach(function (t) {
+    if (t.dataset.view === v) { t.setAttribute('aria-current', 'page'); try { t.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } catch (e) { } }
+    else t.removeAttribute('aria-current');
+  });
+}
+
+/* ============================================================
+   EXPORTAR
+   ============================================================ */
+function planText() {
+  var c = ctx(), L = [];
+  L.push('PLAN FAMILIAR DE EMERGENCIA · El Puerto de Santa María');
+  L.push('Generado el ' + new Date().toLocaleDateString('es-ES'));
+  L.push('');
+  L.push('EMERGENCIAS: 112 (gratuito, sin saldo)');
+  PHONES.slice(1).forEach(function (p) { L.push('  ' + p.t + ': ' + p.n); });
+  L.push('');
+  L.push('FAMILIA');
+  state.members.forEach(function (m) {
+    L.push('- ' + (m.name || 'Sin nombre') + ' (' + GROUPS[m.group].label + ')' + (m.task ? ' · Tarea: ' + m.task : '') + (m.health ? ' · Salud: ' + m.health : ''));
+  });
+  if (c.pets) L.push('- Mascotas: ' + c.pets);
+  L.push('');
+  L.push('PUNTOS DE ENCUENTRO Y CONTACTOS');
+  PLAN_FIELDS_1.forEach(function (f) { L.push('- ' + f.l + ': ' + (state.plan[f.k] || '(pendiente)')); });
+  L.push('');
+  L.push('LA CASA');
+  PLAN_FIELDS_2.forEach(function (f) { L.push('- ' + f.l + ': ' + (state.plan[f.k] || '(pendiente)')); });
+  L.push('');
+  L.push('RECORDATORIOS CLAVE');
+  PROTOS.forEach(function (p) { L.push('- ' + p.t.toUpperCase() + ': ' + p.key); });
+  L.push('');
+  L.push('KIT PENDIENTE (' + c.days + ' días)');
+  var pend = visibleItems().filter(function (it) { return !state.checked[it.id]; });
+  if (!pend.length) L.push('- Nada pendiente.');
+  pend.forEach(function (it) { L.push('[ ] ' + it.t + (it.q ? ' — ' + it.q(c) : '')); });
+  L.push('');
+  L.push('Agua total: ' + c.totalL + ' L (' + c.summerL + ' L en verano).');
+  L.push('Próxima revisión del kit: ' + fmtDate(nextReview()));
+  return L.join('\n');
+}
+function saveFile(filename, data, mime) {
+  var done = function () { toast('Archivo listo: ' + filename); };
+  var fallback = function () {
+    try {
+      var blob = new Blob([data], { type: mime });
+      var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = filename;
+      document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+      done();
+    } catch (e) { toast('No se pudo descargar el archivo en este navegador.'); }
+  };
+  if (window.claude && typeof window.claude.use === 'function' && isFramed) {
+    window.claude.use('downloads').then(function (dl) {
+      if (!dl) { fallback(); return; }
+      dl.save({ filename: filename, data: data }).then(done).catch(function (e) {
+        if (e && e.code === 'declined') toast('Descarga cancelada.');
+        else toast('No se pudo descargar aquí. Abre la app en el navegador.');
+      });
+    }).catch(fallback);
+  } else fallback();
+}
+
+/* ============================================================
+   EVENTOS
+   ============================================================ */
+var textTimer = 0;
+document.addEventListener('change', function (e) {
+  var t = e.target;
+  if (t.dataset.check) { if (t.checked) state.checked[t.dataset.check] = true; else delete state.checked[t.dataset.check]; commit(); return; }
+  if (t.dataset.drill) { if (t.checked) state.drills[t.dataset.drill] = true; else delete state.drills[t.dataset.drill]; commit(); return; }
+  if (t.dataset.member && t.dataset.field === 'group') { var m = findMember(t.dataset.member); if (m) { m.group = t.value; commit(); } return; }
+  if (t.dataset.bind === 'pets') { state.pets = Math.max(0, Math.min(10, parseInt(t.value, 10) || 0)); commit(); return; }
+  if (t.id === 'import-file' && t.files && t.files[0]) {
+    var fr = new FileReader();
+    fr.onload = function () {
+      try { var data = JSON.parse(fr.result); state = normalize(data); commit(); toast('Copia restaurada.'); }
+      catch (err) { toast('El archivo no es una copia válida de esta app.'); }
+      t.value = '';
+    };
+    fr.readAsText(t.files[0]);
+  }
+});
+document.addEventListener('input', function (e) {
+  var t = e.target;
+  if (t.dataset.plan) { state.plan[t.dataset.plan] = t.value; debouncedTextCommit(); }
+  else if (t.dataset.member && t.dataset.field !== 'group') { var m = findMember(t.dataset.member); if (m) { m[t.dataset.field] = t.value; debouncedTextCommit(); } }
+});
+function debouncedTextCommit() {
+  state.updatedAt = Date.now(); saveLocal();
+  clearTimeout(textTimer);
+  textTimer = setTimeout(function () { scheduleRemote(); renderHome(); renderKit(); renderInfo(); }, 600);
+}
+function findMember(id) { return state.members.filter(function (m) { return m.id === id; })[0]; }
+
+document.addEventListener('click', function (e) {
+  var b = e.target.closest('button, [data-days], [data-kind]');
+  if (!b) return;
+  if (b.dataset.days) { state.days = +b.dataset.days; commit(); return; }
+  if (b.dataset.kind) { ui.kind = b.dataset.kind; renderKit(); return; }
+  if (b.dataset.answer !== undefined && ui.quizAnswered === false) {
+    ui.quizAnswered = +b.dataset.answer; if (ui.quizAnswered === QUIZ[ui.quizI].a) ui.quizScore++; renderQuiz(); return;
+  }
+  switch (b.dataset.action) {
+    case 'toggle-pending': ui.pendingOnly = !ui.pendingOnly; renderKit(); break;
+    case 'add-member':
+      state.members.push({ id: uid(), name: '', group: 'adulto', task: '', health: '' }); commit();
+      var last = state.members[state.members.length - 1]; var inp = $('mn-' + last.id); if (inp) inp.focus();
+      break;
+    case 'del-member': state.members = state.members.filter(function (m) { return m.id !== b.dataset.id; }); commit(); break;
+    case 'del-pantry': state.pantry = state.pantry.filter(function (p) { return p.id !== b.dataset.id; }); commit(); break;
+    case 'export-txt': saveFile('plan-emergencia-familia.txt', planText(), 'text/plain;charset=utf-8'); break;
+    case 'export-json': saveFile('copia-preparados-el-puerto.json', JSON.stringify(state, null, 2), 'application/json'); break;
+    case 'print': try { window.print(); } catch (err) { } break;
+    case 'reset-ask': ui.resetAsk = true; renderPlan(); break;
+    case 'reset-no': ui.resetAsk = false; renderPlan(); break;
+    case 'reset-yes': ui.resetAsk = false; var keep = defaultState(); keep.pantry = []; state = keep; commit(); toast('Datos borrados.'); break;
+    case 'quiz-next': ui.quizI++; ui.quizAnswered = false; renderQuiz(); break;
+    case 'quiz-restart': ui.quizI = 0; ui.quizScore = 0; ui.quizAnswered = false; renderQuiz(); break;
+    case 'timer-start':
+      if (ui.timerRaf) break;
+      ui.timerStart = Date.now() - ui.timerElapsed;
+      var tick = function () { ui.timerElapsed = Date.now() - ui.timerStart; $('timer').textContent = fmtTime(ui.timerElapsed); ui.timerRaf = requestAnimationFrame(tick); };
+      tick(); $('timer-start').textContent = 'En marcha…';
+      break;
+    case 'timer-stop':
+      if (!ui.timerRaf) break;
+      cancelAnimationFrame(ui.timerRaf); ui.timerRaf = 0;
+      state.drillTimes = (state.drillTimes || []).concat([{ at: Date.now(), ms: ui.timerElapsed }]).slice(-10);
+      if (ui.timerElapsed <= 300000) state.drills.simCasa = true;
+      commit(); toast('Tiempo guardado: ' + fmtTime(ui.timerElapsed)); $('timer-start').textContent = 'Empezar';
+      break;
+    case 'timer-reset':
+      if (ui.timerRaf) cancelAnimationFrame(ui.timerRaf);
+      ui.timerRaf = 0; ui.timerElapsed = 0; $('timer').textContent = '00:00'; $('timer-start').textContent = 'Empezar';
+      break;
+  }
+});
+document.addEventListener('toggle', function (e) {
+  var d = e.target;
+  if (d.classList && d.classList.contains('proto')) { if (d.open) ui.openProto = d.id.slice(2); else if (ui.openProto === d.id.slice(2)) ui.openProto = null; }
+}, true);
+$('pantry-form').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var name = $('p-name').value.trim(), exp = $('p-exp').value;
+  if (!name || !exp) { toast('Indicad el producto y la fecha de caducidad.'); return; }
+  state.pantry.push({ id: uid(), name: name, qty: $('p-qty').value.trim(), exp: exp });
+  $('p-name').value = ''; $('p-qty').value = ''; $('p-exp').value = '';
+  commit(); toast('Añadido a la despensa.'); $('p-name').focus();
+});
+window.addEventListener('hashchange', route);
+
+/* Imprimir solo fuera del visor (en el visor no se permite) */
+if (!isFramed) document.querySelectorAll('.print-only').forEach(function (b) { b.hidden = false; });
+
+/* Arranque */
+renderAll();
+route();
+setSync('local');
+initRemote();
+if (!isFramed && 'serviceWorker' in navigator && location.protocol === 'https:') {
+  try { navigator.serviceWorker.register('sw.js').catch(function () { }); } catch (e) { }
+}
+})();
+</script>
