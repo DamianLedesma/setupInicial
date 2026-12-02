@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Apagón de 7 días</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Public+Sans:wght@400;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+/* VOICE: práctico y tranquilo, una lista de la compra de casa.
+   IDEA: un ticket de supermercado largo: artículos, cantidades y precios alineados, total al pie.
+   PICTURE: una batería de 7 celdas (los 7 días) que se carga a medida que marcáis artículos.
+   COLOUR and TYPE: papel blanco sobre gris neutro, tinta casi negra, azul de carga y rojo para lo que falta. Archivo, Public Sans, IBM Plex Mono.
+   LAYOUT: una columna de ticket de hasta 760px; cabecera con batería y cifras; filtros fijos arriba. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#e6e6e3,#101114);--paper:light-dark(#ffffff,#1b1d21);--ink:light-dark(#16171a,#ecebe8);
+  --muted:light-dark(#62656c,#9c9fa6);--line:light-dark(#d9d9d5,#30333a);--soft:light-dark(#f2f2ef,#24272c);
+  --charge:light-dark(#1f56d6,#7099ff);--charge-soft:light-dark(#e3eafc,#1d2742);--miss:light-dark(#c8341f,#ff7563);--miss-soft:light-dark(#fbe6e2,#3a1f1b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Public Sans",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:760px;margin:0 auto;padding:clamp(16px,4vw,40px) max(16px,3vw) 64px}
+h1,h2{font-family:Archivo,"Arial Narrow",sans-serif;margin:0;line-height:1.05;text-wrap:balance}
+h1{font-size:clamp(32px,7vw,48px);font-weight:800}
+h2{font-size:20px;font-weight:800}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.muted{color:var(--muted)}
+.paper{background:var(--paper);border-radius:6px;box-shadow:0 1px 0 var(--line)}
+.head{padding:22px 22px 18px;display:grid;gap:16px}
+.head p{margin:0}
+.battery{display:grid;grid-template-columns:repeat(7,minmax(0,1fr)) 10px;gap:5px;align-items:stretch;height:64px}
+.cell{border:2px solid var(--ink);border-radius:5px;position:relative;overflow:hidden;background:var(--paper)}
+.cell i{position:absolute;inset:auto 0 0 0;background:var(--charge);transition:height .5s}
+.cell b{position:absolute;inset:0;display:grid;place-items:center;font:600 12px "IBM Plex Mono",monospace;color:var(--ink);mix-blend-mode:normal}
+.tip{background:var(--ink);border-radius:0 4px 4px 0;margin:18px 0}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.fig{background:var(--soft);border-radius:6px;padding:10px 12px}
+.fig b{display:block;font:700 clamp(20px,5vw,28px)/1.1 Archivo,sans-serif;white-space:nowrap}
+.fig span{font-size:13px;color:var(--muted)}
+.status{font-size:13px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--muted);flex:none}
+.status.ok .dot{background:var(--charge)}.status.warn .dot{background:var(--miss)}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 0;display:flex;gap:8px;align-items:center;overflow-x:auto;scrollbar-width:none}
+.bar::-webkit-scrollbar{display:none}
+.chip{flex:none}
+.chip{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:9px 14px;font:600 14px "Public Sans",sans-serif;cursor:pointer;min-height:44px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.chip.act{margin-left:auto}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--charge);outline-offset:2px}
+.sec{margin-top:14px;padding:6px 0 4px}
+.sec-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 18px 10px;border-bottom:2px dashed var(--line)}
+.sec-h .mono{font-size:14px;color:var(--muted);white-space:nowrap}
+.sec-note{margin:8px 18px 0;font-size:14px;color:var(--muted)}
+ul{list-style:none;margin:0;padding:0}
+.row{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:4px 10px;padding:10px 18px 10px 8px;border-bottom:1px dashed var(--line);align-items:start}
+.row:last-child{border-bottom:0}
+.row input{appearance:none;width:26px;height:26px;margin:9px 0 0 9px;border:2px solid var(--ink);border-radius:5px;cursor:pointer;display:grid;place-items:center;background:var(--paper)}
+.row input:checked{background:var(--charge);border-color:var(--charge)}
+.row input:checked::after{content:"";width:7px;height:13px;border:solid var(--paper);border-width:0 3px 3px 0;transform:translateY(-2px) rotate(45deg)}
+.row label{cursor:pointer;display:block;padding-top:8px}
+.name{font-weight:700}
+.qty{font-size:14px;color:var(--ink);font-family:"IBM Plex Mono",monospace}
+.note{font-size:14px;color:var(--muted);margin-top:2px}
+.price{font-family:"IBM Plex Mono",monospace;font-variant-numeric:tabular-nums;white-space:nowrap;padding-top:9px;text-align:right;font-size:15px}
+.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:4px;padding:1px 6px;margin-left:6px;vertical-align:2px;white-space:nowrap}
+.tag.far{background:var(--miss-soft);color:var(--miss)}.tag.casa{background:var(--soft);color:var(--muted)}.tag.ess{background:var(--charge-soft);color:var(--charge)}
+.row.done .name{text-decoration:line-through;text-decoration-thickness:2px;color:var(--muted)}
+.row.done .price{color:var(--muted)}
+.del{border:0;background:none;color:var(--miss);font:600 13px "Public Sans",sans-serif;cursor:pointer;padding:4px 0}
+.total{padding:16px 18px;border-top:3px double var(--ink);display:grid;gap:4px}
+.total div{display:flex;justify-content:space-between;gap:12px;font-family:"IBM Plex Mono",monospace;font-variant-numeric:tabular-nums}
+.total .big{font-size:20px;font-weight:600}
+form.add{display:grid;grid-template-columns:minmax(0,1fr) 120px auto;gap:8px;padding:14px 18px}
+form.add input{font:16px "Public Sans",sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink);min-height:44px}
+.btn{border:0;background:var(--ink);color:var(--paper);font:700 15px "Public Sans",sans-serif;border-radius:6px;padding:10px 16px;cursor:pointer;min-height:44px}
+.btn.line{background:none;color:var(--ink);border:1px solid var(--line)}
+.confirm{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:12px 18px;font-size:14px}
+.empty{padding:18px;color:var(--muted)}
+textarea.copy{width:100%;min-height:160px;font:14px "IBM Plex Mono",monospace;margin-top:8px;padding:10px;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink)}
+.foot{font-size:13px;color:var(--muted);margin-top:18px;display:grid;gap:6px}
+@media(max-width:600px){
+  .row{grid-template-columns:44px minmax(0,1fr)}.price{grid-column:2;text-align:left;padding-top:0}
+  form.add{grid-template-columns:1fr 1fr}form.add input:first-child{grid-column:1/-1}
+  .chip.act{margin-left:0}.figs{grid-template-columns:1fr 1fr}.figs .fig:last-child{grid-column:1/-1}
+}
+@media(prefers-reduced-motion:reduce){.cell i{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="paper head" aria-labelledby="t">
+    <h1 id="t">Apagón de 7 días</h1>
+    <p class="muted">Lista para una familia de 5 en El Puerto de Santa María: todo se compra en un hipermercado salvo lo marcado como farmacia. Marcad lo que ya tenéis; queda guardado.</p>
+    <div class="battery" role="img" id="battery" aria-label="Progreso"></div>
+    <div class="figs">
+      <div class="fig"><b class="mono" id="f-done">0/0</b><span>artículos listos</span></div>
+      <div class="fig"><b class="mono" id="f-left">0 €</b><span>falta por comprar (aprox.)</span></div>
+      <div class="fig"><b class="mono" id="f-water">105 L</b><span>agua: 3 L × 5 personas × 7 días</span></div>
+    </div>
+    <div class="status" id="status"><span class="dot"></span><span id="status-t">Cargando lo guardado…</span></div>
+  </section>
+
+  <nav class="bar" aria-label="Filtro">
+    <button class="chip" data-f="all" aria-pressed="true">Todo</button>
+    <button class="chip" data-f="left" aria-pressed="false">Lo que falta</button>
+    <button class="chip" data-f="shop" aria-pressed="false">Lista de la compra</button>
+    <button class="chip" data-f="ess" aria-pressed="false">Imprescindible</button>
+    <button class="chip act" id="copy">Copiar lo que falta</button>
+  </nav>
+  <div id="copybox"></div>
+
+  <div id="list"></div>
+
+  <section class="paper sec" aria-labelledby="ex-h">
+    <div class="sec-h"><h2 id="ex-h">Añadir algo vuestro</h2><span class="mono">opcional</span></div>
+    <form class="add" id="add" autocomplete="off">
+      <input id="ex-t" placeholder="Ej.: comida del perro, 7 días" aria-label="Artículo" maxlength="120" required>
+      <input id="ex-p" placeholder="Precio €" aria-label="Precio aproximado en euros" inputmode="decimal" maxlength="8">
+      <button class="btn" type="submit">Añadir</button>
+    </form>
+  </section>
+
+  <section class="paper total" aria-label="Totales">
+    <div class="big"><span>TOTAL APROX.</span><span id="t-all">0 €</span></div>
+    <div class="muted"><span>Ya lo tenéis</span><span id="t-done">0 €</span></div>
+    <div><span>Falta por comprar</span><span id="t-left">0 €</span></div>
+    <div class="muted"><span>Solo imprescindible</span><span id="t-ess">0 €</span></div>
+  </section>
+
+  <div id="reset" class="confirm"></div>
+
+  <div class="foot">
+    <p>Precios: estimación orientativa de marca blanca en supermercado (diciembre de 2026), no precios oficiales de ninguna cadena. Comprobadlos en la tienda.</p>
+    <p>Basado en las recomendaciones de autonomía de la UE (mínimo 72 horas), Protección Civil y lo aprendido en el apagón del 28 de abril de 2025. En una emergencia: <b>112</b>.</p>
+  </div>
+</div>
+
+<script>
+{
+const P = 5, D = 7;
+// cat, id, nombre, cantidad, precio aprox (€ total), dónde ('' = hipermercado, 'far' = farmacia, 'casa'), imprescindible, nota
+const CATS = [
+ ['Agua', 'Sin luz, en un piso el agua del grifo puede cortarse porque las bombas del edificio son eléctricas.', [
+  ['agua5','Garrafas de agua de 5 L','21 garrafas (105 L)',18,'',1,'2 L por persona y día para beber y cocinar y 1 L para asearse.'],
+  ['cubos','Cubos con tapa o bidones para el agua del WC','2',8,'',0,'Llenadlos, y también la bañera, en cuanto se vaya la luz.'],
+  ['lejia','Lejía apta para desinfectar agua de bebida','1 botella',1.5,'',0,'2 gotas por litro y esperar 30 minutos.']]],
+ ['Comida sin nevera', '105 comidas: 3 al día × 5 personas × 7 días. Nada que necesite frío.', [
+  ['legum','Legumbres cocidas en bote (garbanzos, lentejas, alubias)','14 botes',13,'',1,''],
+  ['platos','Platos preparados en lata (fabada, lentejas, albóndigas)','10 latas',20,'',1,'Se comen templados o fríos.'],
+  ['atun','Atún en aceite, packs de 3','6 packs',18,'',1,''],
+  ['sardinas','Sardinas, caballa o mejillones en lata','10 latas',12,'',0,''],
+  ['pasta','Pasta y arroz de cocción rápida','3 kg',4,'',0,'Con el hornillo: menos gas que el arroz normal.'],
+  ['tomate','Tomate frito en brik pequeño','4 briks',3,'',0,''],
+  ['pan','Pan tostado, picos o regañás','8 paquetes',10,'',1,'Sustituyen al pan fresco toda la semana.'],
+  ['galletas','Galletas','6 paquetes',9,'',0,''],
+  ['cereal','Cereales de desayuno','3 cajas',6,'',0,''],
+  ['leche','Leche UHT en brik de 1 L','14 briks',13,'',1,'Sin nevera, un brik abierto hay que terminarlo en el día.'],
+  ['zumos','Zumos o batidos en brik pequeño','35 briks',12,'',0,'Uno por persona y día.'],
+  ['almibar','Fruta en almíbar','7 latas',8,'',0,''],
+  ['compotas','Bolsitas de compota de fruta para los niños','21 bolsitas',11,'',0,''],
+  ['fresca','Fruta y verdura que aguanta sin frío: naranjas, manzanas, patatas','3 kg naranjas, 2 kg manzanas, 2 kg patatas',9,'',0,'Comprad al empezar: aguanta la semana fuera de la nevera.'],
+  ['curado','Embutido curado entero y queso curado','2 chorizos o salchichones, 1 cuña',10,'',0,'Enteros aguantan días sin frío.'],
+  ['frutos','Frutos secos','5 bolsas',10,'',0,''],
+  ['barritas','Barritas de cereales','4 packs',6,'',0,''],
+  ['choco','Chocolate y crema de cacao o de cacahuete','4 tabletas, 1 bote',7,'',0,''],
+  ['cafe','Café soluble, cacao soluble y azúcar','1 de cada',7,'',0,'El cacao se disuelve también en leche fría.']]],
+ ['Cocinar sin luz', 'Para calentar agua y comida. Un cartucho da 1 o 2 horas de fuego.', [
+  ['hornillo','Hornillo de gas portátil de cartucho','1',20,'',1,'Solo en la terraza o con la ventana abierta: el monóxido de carbono no se ve ni se huele.'],
+  ['cartuchos','Cartuchos de gas para el hornillo','6',15,'',1,''],
+  ['abrelatas','Abrelatas manual','1',3,'',1,''],
+  ['mechero','Mecheros y cerillas','2 mecheros, 1 caja',3,'',0,''],
+  ['desech','Platos, vasos y cubiertos desechables','para 7 días',6,'',0,'Ahorran el agua de fregar.'],
+  ['papelcoc','Papel de cocina, papel de aluminio y bolsas zip','1 de cada',6,'',0,''],
+  ['neverita','Nevera de playa y bolsas de hielo','1',18,'',0,'Para salvar lo de la nevera los 2 primeros días. Opcional.']]],
+ ['Luz, energía y noticias', 'En el apagón de 2025 dejaron de funcionar datáfonos, cajeros, semáforos y, a ratos, la red móvil.', [
+  ['frontal','Linternas frontales LED','5, una por persona',30,'',1,'Mejor que velas: dejan las manos libres y no queman nada.'],
+  ['farol','Farol LED de camping para el salón','2',20,'',0,''],
+  ['pilasaa','Pilas alcalinas AA','24',14,'',1,''],
+  ['pilasaaa','Pilas alcalinas AAA','12',7,'',0,'Revisad qué pilas usan vuestras linternas y la radio.'],
+  ['radio','Radio AM/FM a pilas','1',15,'',1,'La única fuente fiable de noticias si cae internet.'],
+  ['powerbank','Batería externa (powerbank) de 20.000 mAh','2',40,'',1,'Cada una carga un móvil unas 4 veces. Recargadlas cada 3 meses.'],
+  ['carcoche','Cargador USB para el mechero del coche','1',7,'',0,'Cargad con el motor en marcha y el coche en la calle, nunca en el garaje.']]],
+ ['Higiene', 'Si falta agua, las toallitas sustituyen a la ducha y las bolsas a la cisterna.', [
+  ['papelhig','Papel higiénico','24 rollos',7,'',1,''],
+  ['toallitas','Toallitas húmedas','6 paquetes',7,'',1,''],
+  ['gel','Gel hidroalcohólico','2 botes',5,'',0,''],
+  ['bolsas','Bolsas de basura grandes y resistentes','2 rollos',5,'',1,'Inodoro sin agua: bolsa dentro de la taza y cerrarla después de usar.'],
+  ['intima','Compresas o tampones','1 paquete',3,'',0,'']]],
+ ['Salud', 'En España el paracetamol, el ibuprofeno y las sales solo se venden en farmacia.', [
+  ['medic','Medicación habitual de cada persona para 10 días','según receta',null,'far',1,''],
+  ['analg','Paracetamol e ibuprofeno, de adulto e infantil','1 caja de cada',10,'far',1,'La dosis infantil va por peso: preguntad en la farmacia.'],
+  ['sro','Sales de rehidratación oral','1 caja',5,'far',0,''],
+  ['botiq','Tiritas, gasas, vendas y antiséptico','1 lote',10,'',0,''],
+  ['termo','Termómetro digital','1',6,'',0,'']]],
+ ['Frío y seguridad', 'En invierno, sin calefacción: dormid juntos en la habitación más pequeña y cerrad las demás.', [
+  ['mantas','Mantas o sacos de dormir para cada uno','5',null,'casa',1,'Seguramente ya los tenéis: tenedlos a mano.'],
+  ['extintor','Extintor de polvo ABC de 1 a 2 kg','1',18,'',0,''],
+  ['humo','Detector de humo a pilas','1',8,'',0,'Más fuegos y linternas en casa = más riesgo de incendio.']]],
+ ['Niños y horas muertas', 'Una semana sin pantallas se hace muy larga.', [
+  ['juegos','Baraja, juegos de mesa y puzles','3',15,'',0,''],
+  ['cuadernos','Cuadernos, colores y libros','1 lote',8,'',0,'']]],
+ ['Dinero y papeles', '', [
+  ['efectivo','Efectivo en billetes pequeños y monedas','unos 300 €',null,'casa',1,'Sin luz no funcionan ni datáfonos ni cajeros.'],
+  ['docs','Copias de DNI, tarjetas sanitarias y recetas en bolsa zip','1',null,'casa',0,''],
+  ['telpapel','Teléfonos importantes apuntados en papel','1 hoja',null,'casa',1,'El móvil se acabará quedando sin batería.']]],
+ ['Tareas: antes y al empezar', 'No cuestan dinero y marcan la diferencia.', [
+  ['t_coche','Depósito del coche siempre por encima de la mitad','',null,'casa',1,'Las gasolineras tampoco funcionan sin luz.'],
+  ['t_garaje','Saber abrir a mano la puerta del garaje','',null,'casa',0,''],
+  ['t_llenar','Al irse la luz: llenar la bañera y los cubos','',null,'casa',1,''],
+  ['t_nevera','No abrir nevera ni congelador','',null,'casa',0,'Aguantan unas 4 horas la nevera y unas 48 horas un congelador lleno.'],
+  ['t_congelar','Tener botellas de agua congeladas en el congelador','',null,'casa',0,'Mantienen el frío y luego se beben.'],
+  ['t_enchufes','Desenchufar aparatos y dejar una lámpara encendida','',null,'casa',0,'Así sabréis cuándo vuelve la luz y no se dañan al volver.'],
+  ['t_radio','Apuntar las emisoras de RNE y Canal Sur Radio en la radio','',null,'casa',0,''],
+  ['t_punto','Acordar punto de encuentro y un contacto fuera de la provincia','',null,'casa',1,''],
+  ['t_revisar','Revisar caducidades y pilas cada 6 meses, con el cambio de hora','',null,'casa',0,'']]]
+];
+const ITEMS = [];
+CATS.forEach(([c,,items]) => items.forEach(a => ITEMS.push({cat:c,id:a[0],t:a[1],q:a[2],p:a[3],w:a[4],ess:!!a[5],n:a[6]})));
+
+const LS = 'apagon7-v1';
+let checks = {}, extra = [], filter = 'all', db = null, cloud = false, confirmReset = false;
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const eur = n => (Math.round(n)).toLocaleString('es-ES') + ' €';
+function loadLocal(){ try { const o = JSON.parse(localStorage.getItem(LS) || '{}'); checks = o.checks || {}; extra = Array.isArray(o.extra) ? o.extra : []; } catch (e) {} }
+function saveLocal(){ try { localStorage.setItem(LS, JSON.stringify({checks, extra})); } catch (e) {} }
+function status(kind, text){ const s = $('status'); s.className = 'status ' + kind; $('status-t').textContent = text; }
+
+function allItems(){ return ITEMS.concat(extra.map(x => ({cat:'Añadido por vosotros', id:'x-' + x.id, xid:x.id, t:x.t, q:'', p:x.p, w:'', ess:false, n:''}))); }
+function render(){
+  const items = allItems();
+  const done = items.filter(i => checks[i.id]);
+  const sum = arr => arr.reduce((a, i) => a + (i.p || 0), 0);
+  const left = items.filter(i => !checks[i.id]);
+  $('f-done').textContent = done.length + '/' + items.length;
+  $('f-left').textContent = eur(sum(left));
+  $('t-all').textContent = eur(sum(items)); $('t-done').textContent = eur(sum(done));
+  $('t-left').textContent = eur(sum(left)); $('t-ess').textContent = eur(sum(items.filter(i => i.ess)));
+  const pct = items.length ? done.length / items.length : 0;
+  $('battery').setAttribute('aria-label', 'Preparación: ' + Math.round(pct * 100) + ' %');
+  $('battery').innerHTML = Array.from({length:D}, (_, d) => {
+    const fill = Math.max(0, Math.min(1, pct * D - d));
+    return '<div class="cell"><i style="height:' + (fill * 100).toFixed(0) + '%"></i><b>Día ' + (d + 1) + '</b></div>';
+  }).join('') + '<div class="tip"></div>';
+
+  const show = i => filter === 'all' || (filter === 'left' && !checks[i.id]) || (filter === 'shop' && !checks[i.id] && i.w === '' && i.p != null) || (filter === 'ess' && i.ess);
+  const groups = CATS.map(c => [c[0], c[1]]).concat(extra.length ? [['Añadido por vosotros', '']] : []);
+  const html = groups.map(([name, note]) => {
+    const all = items.filter(i => i.cat === name), vis = all.filter(show);
+    if (!vis.length) return '';
+    const dn = all.filter(i => checks[i.id]).length;
+    return '<section class="paper sec"><div class="sec-h"><h2>' + esc(name) + '</h2><span class="mono">' + dn + '/' + all.length + '</span></div>' +
+      (note && filter === 'all' ? '<p class="sec-note">' + esc(note) + '</p>' : '') + '<ul>' + vis.map(i => {
+        const on = !!checks[i.id], cid = 'c-' + i.id;
+        const tags = (i.ess ? '<span class="tag ess">imprescindible</span>' : '') + (i.w === 'far' ? '<span class="tag far">farmacia</span>' : '') + (i.w === 'casa' ? '<span class="tag casa">en casa</span>' : '');
+        return '<li class="row' + (on ? ' done' : '') + '"><input type="checkbox" id="' + esc(cid) + '" data-id="' + esc(i.id) + '"' + (on ? ' checked' : '') + '>' +
+          '<label for="' + esc(cid) + '"><span class="name">' + esc(i.t) + '</span>' + tags +
+          (i.q ? '<div class="qty">' + esc(i.q) + '</div>' : '') + (i.n ? '<div class="note">' + esc(i.n) + '</div>' : '') +
+          (i.xid ? '<button class="del" type="button" data-del="' + esc(i.xid) + '">Quitar</button>' : '') + '</label>' +
+          '<span class="price">' + (i.p != null ? '≈ ' + esc(eur(i.p)) : '') + '</span></li>';
+      }).join('') + '</ul></section>';
+  }).join('');
+  $('list').innerHTML = html || '<section class="paper sec"><p class="empty">' + (filter === 'shop' ? 'No falta nada por comprar. ¡Lista completa!' : 'Nada que mostrar con este filtro.') + '</p></section>';
+  $('reset').innerHTML = confirmReset
+    ? '<span>¿Desmarcar todos los artículos para toda la familia?</span><button class="btn" type="button" data-reset="yes">Sí, desmarcar</button><button class="btn line" type="button" data-reset="no">Cancelar</button>'
+    : (done.length ? '<button class="btn line" type="button" data-reset="ask">Desmarcar todo</button>' : '');
+}
+
+// Guardado: una escritura a la vez por documento
+const queue = {};
+function persistCheck(id, val){
+  saveLocal();
+  if (!db) return;
+  const s = queue[id] || (queue[id] = {busy:false, want:undefined});
+  s.want = val; if (!s.busy) runQueue(id);
+}
+async function runQueue(id){
+  const s = queue[id]; s.busy = true;
+  while (s.want !== undefined) {
+    const v = s.want; s.want = undefined;
+    try { const ref = db.doc('checks/' + id); if (v) await ref.set({done:true, at:Date.now()}); else await ref.delete(); }
+    catch (e) { status('warn', e && e.code === 'invalid_argument' ? 'No tenéis permiso para guardar cambios: pedid acceso de colaborador.' : 'No se pudo guardar el último cambio. Revisad la conexión.'); }
+  }
+  s.busy = false;
+}
+
+document.addEventListener('change', e => {
+  const id = e.target.dataset && e.target.dataset.id; if (!id) return;
+  if (e.target.checked) checks[id] = true; else delete checks[id];
+  persistCheck(id, e.target.checked); render();
+});
+document.addEventListener('click', async e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.f) { filter = b.dataset.f; document.querySelectorAll('[data-f]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); render(); return; }
+  if (b.dataset.del) {
+    const xid = b.dataset.del; extra = extra.filter(x => x.id !== xid); delete checks['x-' + xid]; saveLocal(); render();
+    if (db) { try { await db.doc('extra/' + xid).delete(); await db.doc('checks/x-' + xid).delete(); } catch (err) {} }
+    return;
+  }
+  if (b.dataset.reset === 'ask') { confirmReset = true; render(); return; }
+  if (b.dataset.reset === 'no') { confirmReset = false; render(); return; }
+  if (b.dataset.reset === 'yes') {
+    const ids = Object.keys(checks); checks = {}; confirmReset = false; render();
+    ids.forEach(id => persistCheck(id, false)); return;
+  }
+  if (b.id === 'copy') {
+    const lines = allItems().filter(i => !checks[i.id]).map(i => '[ ] ' + i.t + (i.q ? ' — ' + i.q : '') + (i.w === 'far' ? ' (farmacia)' : ''));
+    const text = 'Apagón 7 días · lo que falta\n' + lines.join('\n');
+    try { await navigator.clipboard.writeText(text); b.textContent = 'Copiado'; setTimeout(() => b.textContent = 'Copiar lo que falta', 2000); $('copybox').innerHTML = ''; }
+    catch (err) { $('copybox').innerHTML = '<textarea class="copy" readonly aria-label="Lista para copiar"></textarea>'; const ta = $('copybox').firstChild; ta.value = text; ta.focus(); ta.select(); }
+  }
+});
+$('add').addEventListener('submit', async e => {
+  e.preventDefault();
+  const t = $('ex-t').value.trim(); if (!t) return;
+  const p = parseFloat($('ex-p').value.replace(',', '.'));
+  const item = {id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), t: t.slice(0, 120), p: isFinite(p) && p >= 0 ? Math.min(p, 9999) : null, at: Date.now()};
+  extra.push(item); saveLocal(); $('ex-t').value = ''; $('ex-p').value = ''; render();
+  if (db) { try { await db.doc('extra/' + item.id).set(item); } catch (err) { status('warn', 'No se pudo guardar el artículo añadido.'); } }
+});
+
+// Arranque: primero lo guardado en este navegador, luego la nube
+loadLocal(); render();
+status('', 'Guardado en este navegador');
+if (window.claude && typeof window.claude.use === 'function') {
+  window.claude.use('db').then(d => {
+    if (!d) { status('warn', 'Guardado solo en este navegador. Entrad con vuestra cuenta de claude.ai para guardarlo en la nube y compartirlo.'); return; }
+    db = d; status('', 'Conectando…');
+    let firstChecks = true, migrated = false;
+    const slow = setTimeout(() => status('warn', 'Sin conexión con la nube: los cambios se guardan en este navegador.'), 10000);
+    db.collection('checks').onSnapshot(qs => {
+      const remote = {}; qs.docs.forEach(doc => { const v = doc.data(); if (v && v.done) remote[doc.id] = true; });
+      if (!qs.metadata.fromCache) {
+        clearTimeout(slow);
+        if (firstChecks && !migrated && qs.empty && Object.keys(checks).length) {
+          // Primera vez con la nube: subir lo que ya estaba marcado en este navegador
+          migrated = true; const local = Object.keys(checks); setTimeout(() => local.forEach(id => persistCheck(id, true)), 0); firstChecks = false;
+          status('ok', 'Guardado en la nube · lo ve toda la familia con acceso'); return;
+        }
+        firstChecks = false;
+        status('ok', 'Guardado en la nube · lo ve toda la familia con acceso');
+      }
+      const pending = Object.keys(queue).filter(k => queue[k].busy);
+      pending.forEach(k => { if (checks[k]) remote[k] = true; else delete remote[k]; });
+      checks = remote; saveLocal(); render();
+    }, () => { clearTimeout(slow); status('warn', 'Se perdió la conexión con la nube. Recargad la página.'); });
+    db.collection('extra').onSnapshot(qs => {
+      extra = qs.docs.map(doc => doc.data()).filter(x => x && typeof x.t === 'string').map(x => ({id:String(x.id), t:String(x.t).slice(0, 120), p: typeof x.p === 'number' ? x.p : null, at:+x.at || 0})).sort((a, b) => a.at - b.at);
+      saveLocal(); render();
+    }, () => {});
+  }).catch(() => status('warn', 'Guardado solo en este navegador.'));
+}
+}
+</script>
+</body>
+</html>
