@@ -2,6 +2,8 @@
 
 *Fecha: 8 de diciembre de 2026. La investigación se hizo en inglés sobre tiendas de apps, webs oficiales, prensa del sector, wikis y comunidades.*
 
+> **Anexo:** público adolescente, pilla-pilla, escondite, agar.io y la acción del *Sello* en [modos-de-juego-chavales.md](modos-de-juego-chavales.md).
+
 > **Cómo leer este documento.** Lo que viene de fuentes lleva su enlace en la sección final. Lo marcado como **[Análisis]** es mi interpretación o una propuesta de diseño. Los buscadores casi nunca devolvieron hilos de Reddit directamente: la opinión de los jugadores se sacó de prensa que cita Reddit, foros oficiales, reseñas de tiendas y blogs. Hay pocas cifras públicas de jugadores; las que aparecen están citadas.
 
 ---
@@ -188,7 +190,7 @@ Todo lo que sigue es propuesta de diseño, inspirada en los patrones anteriores 
 - **Batería:** usar geovallas y ráfagas de GPS, nunca seguimiento continuo. Desde finales de 2026 los relojes Wear OS pueden usar el GNSS del móvil durante los entrenamientos (Play Services v26.45) para ahorrar batería. La guía de Google pide frecuencias de actualización de los Tiles prudentes y usar la Ongoing Activity API.
 
 ### 6.8 Seguridad, legalidad y cumplimiento (desde el primer día)
-- **Edad mínima de 16 años** (o 13 con modo restringido). La política Families de Google Play **prohíbe la ubicación precisa en apps dirigidas solo a niños**.
+- **Edad mínima: 14 años en España** (edad de consentimiento de datos según la LOPDGDD), con diseño "como si todos fueran menores". Detalle en [modos-de-juego-chavales.md](modos-de-juego-chavales.md). La política Families de Google Play **prohíbe la ubicación precisa en apps dirigidas solo a niños**.
 - **Google Play, 27 de enero de 2027:** cambia la política de permisos de ubicación. El "botón de ubicación" pasa a ser el alcance mínimo recomendado, y para pedir `ACCESS_FINE_LOCATION` hará falta una **declaración en Play Console**. Hay que diseñar la captura para que funcione con el mínimo permiso posible.
 - **RGPD (España/UE):** la ubicación es un dato personal. Hay que minimizar (guardar solo eventos de captura, no trayectorias), definir plazos de conservación y no mostrar nunca la posición en vivo de un jugador a otros.
 - **Propiedad privada:** exclusión automática de viviendas y un **formulario de baja** con respuesta rápida (las medidas propuestas en el acuerdo de Pokémon GO sirven de referencia: 40 m y 15 días).
